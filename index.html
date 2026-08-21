@@ -410,7 +410,6 @@
       <div class="gauge-track"><div class="gauge-fill" id="homeGaugeFill" style="width:0%"></div></div>
       <div class="gauge-meta"><span id="homePct">0%</span><span id="homeRemaining">₹0 remaining</span></div>
       <div class="gauge-dates"><span id="homeStartDate">This month</span><span id="homeDaysLeft">—</span></div>
-      <div class="gst-breakdown" style="text-align:center; margin-top:8px;">Based on deal value (not amount collected)</div>
     </div>
 
     <div class="no-target-card" id="noTargetCard">
@@ -784,9 +783,10 @@ function computeIncentive(){
   const achievementPct = t.targetBase>0 ? (t.countedBase/t.targetBase)*100 : 0;
   let tier = INCENTIVE_TIERS[0];
   for(const tr of INCENTIVE_TIERS){ if(achievementPct >= tr.min) tier = tr; }
-  const onTargetBase = Math.min(t.countedBase, t.targetBase); // reward on the achieved portion, capped at target
   const aboveBase = Math.max(t.countedBase - t.targetBase, 0); // achieved beyond target
-  const grossReward = (tier.rTarget * onTargetBase) + (tier.rAbove * aboveBase); // as if all deals were New Sales
+  // Uncapped: the tier's on-target rate applies to your FULL achieved amount (grows as you sell more),
+  // plus a bonus rate on whatever is above target for higher tiers. Nothing freezes at a max.
+  const grossReward = (tier.rTarget * t.countedBase) + (tier.rAbove * aboveBase);
 
   // Split achieved base by Type of Deal
   let newSalesBase=0, renewalBase=0, marketingBase=0;
@@ -799,15 +799,15 @@ function computeIncentive(){
     else newSalesBase += base;
   });
   const targetAchieved = achievementPct >= 100;
-  // New Sales earns its proportional share of the rate-card reward.
+  // New Sales earns its proportional share of the rate-card reward (uncapped).
   const newSalesReward = t.countedBase>0 ? (newSalesBase/t.countedBase)*grossReward : 0;
-  // Renewal earns a flat 4% only once the overall target is achieved.
+  // Renewal earns a flat 4% of its own base, only once the overall target is achieved. Uncapped — scales with renewal base.
   const renewalReward = targetAchieved ? renewalBase*0.04 : 0;
   // Marketing never qualifies for incentive.
   const marketingReward = 0;
   const reward = newSalesReward + renewalReward + marketingReward;
 
-  return {achievementPct, tier, reward, countedBase:t.countedBase, targetBase:t.targetBase, onTargetBase, aboveBase,
+  return {achievementPct, tier, reward, countedBase:t.countedBase, targetBase:t.targetBase, aboveBase,
           newSalesBase, renewalBase, marketingBase, newSalesReward, renewalReward, marketingReward, targetAchieved, grossReward};
 }
 function computePotentialIncentive(){
@@ -825,9 +825,8 @@ function computePotentialIncentive(){
   const achievementPct2 = t.targetBase>0 ? (combinedBase/t.targetBase)*100 : 0;
   let tier2 = INCENTIVE_TIERS[0];
   for(const tr of INCENTIVE_TIERS){ if(achievementPct2 >= tr.min) tier2 = tr; }
-  const onTargetBase2 = Math.min(combinedBase, t.targetBase);
   const aboveBase2 = Math.max(combinedBase - t.targetBase, 0);
-  const grossReward2 = (tier2.rTarget*onTargetBase2) + (tier2.rAbove*aboveBase2);
+  const grossReward2 = (tier2.rTarget*combinedBase) + (tier2.rAbove*aboveBase2);
   const combinedNewSalesBase = inc.newSalesBase + potNew;
   const combinedRenewalBase = inc.renewalBase + potRenewal;
   const targetAchieved2 = achievementPct2 >= 100;
@@ -1667,14 +1666,20 @@ function renderClientHistory(){
   }).join('');
 }
 function computeClientIncentiveContributions(){
-  const t = computeTarget();
   const inc = computeIncentive();
   const contrib = {};
-  if(t.countedBase<=0 || inc.reward<=0) return contrib;
   clients.forEach(c=>{
     const shared = Number(c.shared)||100;
-    const dealBase = stripGst(Number(c.deal)||0) * (shared/100);
-    contrib[c.id] = (dealBase / t.countedBase) * inc.reward;
+    const base = stripGst(Number(c.deal)||0) * (shared/100);
+    const type = c.dealType || 'New Sales';
+    if(type === 'Marketing Amount'){
+      contrib[c.id] = 0; // never eligible
+    } else if(type === 'Renewal Amount'){
+      contrib[c.id] = inc.targetAchieved ? base * 0.04 : 0; // flat 4%, only if target achieved
+    } else {
+      // New Sales: this client's proportional share of the rate-card reward
+      contrib[c.id] = inc.newSalesBase > 0 ? (base / inc.newSalesBase) * inc.newSalesReward : 0;
+    }
   });
   return contrib;
 }
@@ -1742,10 +1747,10 @@ function renderIncentiveTab(){
 
     <div class="summary-row"><span class="lbl">Achieved (excl. GST)</span><span class="val">${fmtMoney(inc.countedBase)}</span></div>
     <div class="summary-row"><span class="lbl">Target (excl. GST)</span><span class="val">${fmtMoney(inc.targetBase)}</span></div>
-    <div class="summary-row"><span class="lbl">Rewarded on-target amount</span><span class="val">${fmtMoney(inc.onTargetBase)}</span></div>
     <div class="summary-row"><span class="lbl">Above target (excl. GST)</span><span class="val">${fmtMoney(inc.aboveBase)}</span></div>
-    <div class="summary-row"><span class="lbl">Reward on target amount</span><span class="val">${(inc.tier.rTarget*100).toFixed(0)}%</span></div>
-    <div class="summary-row"><span class="lbl">Reward on amount above target</span><span class="val">${(inc.tier.rAbove*100).toFixed(0)}%</span></div>
+    <div class="summary-row"><span class="lbl">Rate on your full achieved amount</span><span class="val">${(inc.tier.rTarget*100).toFixed(0)}%</span></div>
+    <div class="summary-row"><span class="lbl">Bonus rate on amount above target</span><span class="val">${(inc.tier.rAbove*100).toFixed(0)}%</span></div>
+    <div class="hr-sub" style="margin:-4px 0 12px;">Uncapped — this scales with everything you sell, no maximum.</div>
 
     <div class="section-title">Rating Table</div>
     <div class="incentive-table-wrap">
