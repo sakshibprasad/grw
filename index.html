@@ -8,7 +8,6 @@
 <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9Ijk2IiBmaWxsPSIjMEEwQjBEIi8+PHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iNDgwIiBoZWlnaHQ9IjQ4MCIgcng9Ijg0IiBmaWxsPSJub25lIiBzdHJva2U9IiMyNjJBMzEiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjI1NiIgeT0iMzIwIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIyNDAiIGZpbGw9IiNFOEE5M0IiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkdydzwvdGV4dD48L3N2Zz4=">
 <meta name="apple-mobile-web-app-title" content="Grw">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script src="https://accounts.google.com/gsi/client" async defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -495,7 +494,6 @@
     </div>
     <div class="chips" id="poaChips"></div>
     <div class="poa-list" id="poaList"></div>
-    <button class="mini-share" onclick="syncPOAWithGoogleTasks()" style="width:100%; margin:10px 0 4px; padding:10px;">↻ Sync with Google Tasks</button>
 
     <div class="section-title-row">
       <div class="section-title" style="margin:0;">Live Summary (text)</div>
@@ -612,14 +610,6 @@
     <div class="save-note" id="saveNote">Saved</div>
   </div>
 
-  <div class="section-title">Google Account</div>
-  <div class="profile-card" style="padding:16px;">
-    <div style="font-size:12px; color:var(--text-dim); margin-bottom:14px;">Connect Google to sync your POA tasks two-way with Google Tasks. You'll need your own OAuth Client ID (see setup instructions).</div>
-    <div class="field"><label>Google OAuth Client ID</label><input type="text" id="gClientId" placeholder="xxxxxxxxxx.apps.googleusercontent.com" oninput="markProfileDirty()"></div>
-    <div id="googleAuthStatus" style="font-size:12px; color:var(--text-dim); margin-bottom:10px;">Not connected</div>
-    <button type="button" id="googleSignInBtn" onclick="signInGoogle()" style="width:100%; background:var(--surface-2); border:1px solid var(--line); color:var(--text); padding:11px; border-radius:9px; font-size:13px; font-family:inherit;">Sign in with Google</button>
-  </div>
-
   <div class="section-title">Data</div>
   <div class="profile-card" style="padding:16px;">
     <div style="font-size:12px; color:var(--text-dim); margin-bottom:14px;">Everything is stored only on this device. Back up regularly, or move to a new phone by restoring a backup.</div>
@@ -658,7 +648,7 @@ const DB = {
   get(k, d){ try{ const v = localStorage.getItem('ledger_'+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
   set(k, v){ localStorage.setItem('ledger_'+k, JSON.stringify(v)); }
 };
-let profile = DB.get('profile', {name:'',empId:'',desig:'',team:'Sales',eodTime:'19:00',weeklyOff:0,googleClientId:'434549614473-voh4vipv1hmq34074jomub0stgnah1ku.apps.googleusercontent.com'});
+let profile = DB.get('profile', {name:'',empId:'',desig:'',team:'Sales',eodTime:'19:00',weeklyOff:0});
 let appTheme = DB.get('appTheme', 'amber');
 function applyTheme(t){
   document.body.classList.toggle('theme-violet', t==='violet');
@@ -694,128 +684,6 @@ let attendance = DB.get('attendance', []); // [{date, time, gps, photo}]
 let incentiveHistory = DB.get('incentiveHistory', []); // [{id,date,rating,achievementPct,reward,received}]
 let collectionLog = DB.get('collectionLog', []); // [{id,clientId,clientName,amount,date}]
 let visits = DB.get('visits', []); // [{id,date,time,note,gps}] - on-ground visit log, Operations role
-
-/* ---------- GOOGLE SIGN-IN + TASKS SYNC ---------- */
-let googleTokenClient = null;
-let googleAccessToken = null;
-let googleTokenExpiry = 0;
-let googleTaskListId = DB.get('googleTaskListId', null);
-
-function isGoogleTokenValid(){ return googleAccessToken && Date.now() < googleTokenExpiry - 5000; }
-
-function signInGoogle(){
-  if(!profile.googleClientId){ toast('Enter and save your Google Client ID first'); return; }
-  if(!window.google || !google.accounts || !google.accounts.oauth2){
-    toast('Google sign-in is still loading — try again in a moment');
-    return;
-  }
-  if(!googleTokenClient || googleTokenClient._clientId !== profile.googleClientId){
-    googleTokenClient = google.accounts.oauth2.initTokenClient({
-      client_id: profile.googleClientId,
-      scope: 'https://www.googleapis.com/auth/tasks',
-      callback: (resp)=>{
-        if(resp.error){ toast('Google sign-in failed: ' + resp.error); return; }
-        googleAccessToken = resp.access_token;
-        googleTokenExpiry = Date.now() + (Number(resp.expires_in)||3600)*1000;
-        DB.set('googleSignedIn', true);
-        renderGoogleAuthStatus();
-        toast('Signed in with Google');
-      }
-    });
-    googleTokenClient._clientId = profile.googleClientId;
-  }
-  googleTokenClient.requestAccessToken();
-}
-function renderGoogleAuthStatus(){
-  const el = document.getElementById('googleAuthStatus');
-  const btn = document.getElementById('googleSignInBtn');
-  if(!el || !btn) return;
-  if(isGoogleTokenValid()){
-    el.textContent = '✓ Connected to Google — POA can sync with Google Tasks';
-    btn.textContent = 'Reconnect';
-  } else if(DB.get('googleSignedIn', false)){
-    el.textContent = 'Session expired — sign in again to keep syncing';
-    btn.textContent = 'Sign in with Google';
-  } else {
-    el.textContent = 'Not connected';
-    btn.textContent = 'Sign in with Google';
-  }
-}
-async function gFetch(url, opts){
-  opts = opts || {};
-  opts.headers = Object.assign({}, opts.headers, {
-    'Authorization': 'Bearer ' + googleAccessToken,
-    'Content-Type': 'application/json'
-  });
-  const res = await fetch(url, opts);
-  if(!res.ok){ throw new Error('Google API error ' + res.status); }
-  return res.status === 204 ? null : res.json();
-}
-async function getOrCreateTaskList(){
-  if(googleTaskListId) return googleTaskListId;
-  const data = await gFetch('https://www.googleapis.com/tasks/v1/users/@me/lists');
-  let list = (data.items||[]).find(l=>l.title==='Grw POA');
-  if(!list){
-    list = await gFetch('https://www.googleapis.com/tasks/v1/users/@me/lists', {
-      method:'POST', body: JSON.stringify({title:'Grw POA'})
-    });
-  }
-  googleTaskListId = list.id;
-  DB.set('googleTaskListId', googleTaskListId);
-  return googleTaskListId;
-}
-async function syncPOAWithGoogleTasks(){
-  if(!profile.googleClientId){ toast('Connect Google in Profile first'); return; }
-  if(!isGoogleTokenValid()){ toast('Please sign in with Google first (Profile page)'); return; }
-  try{
-    const listId = await getOrCreateTaskList();
-    const key = todayKey();
-    const todayList = poaDays[key] || [];
-    let pushed=0, updated=0, pulled=0;
-
-    for(const item of todayList){
-      if(!item.gTaskId){
-        const created = await gFetch(`https://www.googleapis.com/tasks/v1/lists/${listId}/tasks`, {
-          method:'POST',
-          body: JSON.stringify({title:item.text, notes:item.note||'', status:item.done?'completed':'needsAction'})
-        });
-        item.gTaskId = created.id;
-        pushed++;
-      } else {
-        await gFetch(`https://www.googleapis.com/tasks/v1/lists/${listId}/tasks/${item.gTaskId}`, {
-          method:'PATCH',
-          body: JSON.stringify({title:item.text, notes:item.note||'', status:item.done?'completed':'needsAction'})
-        });
-        updated++;
-      }
-    }
-
-    const remote = await gFetch(`https://www.googleapis.com/tasks/v1/lists/${listId}/tasks?showCompleted=true&showHidden=true`);
-    const remoteItems = (remote && remote.items) || [];
-    const localIds = new Set(todayList.map(t=>t.gTaskId).filter(Boolean));
-    for(const rt of remoteItems){
-      if(rt.deleted || rt.hidden) continue;
-      if(!localIds.has(rt.id)){
-        todayList.push({
-          id: Date.now().toString(36)+Math.random().toString(36).slice(2,5),
-          text: rt.title || '(untitled)',
-          done: rt.status === 'completed',
-          note: rt.notes || '',
-          gTaskId: rt.id
-        });
-        pulled++;
-      }
-    }
-    poaDays[key] = todayList;
-    DB.set('poaDays', poaDays);
-    renderPOA(); renderHome();
-    toast(`Synced — ${pushed} added, ${updated} updated, ${pulled} pulled from Google Tasks`);
-  } catch(e){
-    console.error(e);
-    toast('Sync failed — try signing in again');
-    renderGoogleAuthStatus();
-  }
-}
 
 function toDateKey(d){
   const y = d.getFullYear();
@@ -2137,9 +2005,7 @@ function renderProfile(){
   document.getElementById('pTeam').value = profile.team;
   document.getElementById('pWeeklyOff').value = profile.weeklyOff!=null ? profile.weeklyOff : 0;
   document.getElementById('pEodTime').value = profile.eodTime || '19:00';
-  document.getElementById('gClientId').value = profile.googleClientId || '434549614473-voh4vipv1hmq34074jomub0stgnah1ku.apps.googleusercontent.com';
   renderNotifStatus();
-  renderGoogleAuthStatus();
   profileDirty = false;
 }
 let saveTimeout;
@@ -2153,7 +2019,6 @@ function saveProfile(){
     team: document.getElementById('pTeam').value,
     weeklyOff: Number(document.getElementById('pWeeklyOff').value),
     eodTime: document.getElementById('pEodTime').value || '19:00',
-    googleClientId: document.getElementById('gClientId').value.trim(),
   };
   DB.set('profile', profile);
   scheduleEODNotification();
