@@ -1,0 +1,2261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Grw</title>
+<link rel="manifest" href="data:application/json;base64,eyJuYW1lIjogIkdydyIsICJzaG9ydF9uYW1lIjogIkdydyIsICJzdGFydF91cmwiOiAiLiIsICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLCAiYmFja2dyb3VuZF9jb2xvciI6ICIjMEEwQjBEIiwgInRoZW1lX2NvbG9yIjogIiMwQTBCMEQiLCAiaWNvbnMiOiBbeyJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCNGJXeHVjejBpYUhSMGNEb3ZMM2QzZHk1M015NXZjbWN2TWpBd01DOXpkbWNpSUhacFpYZENiM2c5SWpBZ01DQTFNVElnTlRFeUlqNDhjbVZqZENCM2FXUjBhRDBpTlRFeUlpQm9aV2xuYUhROUlqVXhNaUlnY25nOUlqazJJaUJtYVd4c1BTSWpNRUV3UWpCRUlpOCtQSEpsWTNRZ2VEMGlNVFlpSUhrOUlqRTJJaUIzYVdSMGFEMGlORGd3SWlCb1pXbG5hSFE5SWpRNE1DSWdjbmc5SWpnMElpQm1hV3hzUFNKdWIyNWxJaUJ6ZEhKdmEyVTlJaU15TmpKQk16RWlJSE4wY205clpTMTNhV1IwYUQwaU1pSXZQangwWlhoMElIZzlJakkxTmlJZ2VUMGlNekl3SWlCbWIyNTBMV1poYldsc2VUMGlRWEpwWVd3c0lFaGxiSFpsZEdsallTd2djMkZ1Y3kxelpYSnBaaUlnWm05dWRDMTNaV2xuYUhROUlqY3dNQ0lnWm05dWRDMXphWHBsUFNJeU5EQWlJR1pwYkd3OUlpTkZPRUE1TTBJaUlIUmxlSFF0WVc1amFHOXlQU0p0YVdSa2JHVWlQa2R5ZHp3dmRHVjRkRDQ4TDNOMlp6ND0iLCAic2l6ZXMiOiAiNTEyeDUxMiIsICJ0eXBlIjogImltYWdlL3N2Zyt4bWwiLCAicHVycG9zZSI6ICJhbnkifSwgeyJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCNGJXeHVjejBpYUhSMGNEb3ZMM2QzZHk1M015NXZjbWN2TWpBd01DOXpkbWNpSUhacFpYZENiM2c5SWpBZ01DQTFNVElnTlRFeUlqNDhjbVZqZENCM2FXUjBhRDBpTlRFeUlpQm9aV2xuYUhROUlqVXhNaUlnY25nOUlqazJJaUJtYVd4c1BTSWpNRUV3UWpCRUlpOCtQSEpsWTNRZ2VEMGlNVFlpSUhrOUlqRTJJaUIzYVdSMGFEMGlORGd3SWlCb1pXbG5hSFE5SWpRNE1DSWdjbmc5SWpnMElpQm1hV3hzUFNKdWIyNWxJaUJ6ZEhKdmEyVTlJaU15TmpKQk16RWlJSE4wY205clpTMTNhV1IwYUQwaU1pSXZQangwWlhoMElIZzlJakkxTmlJZ2VUMGlNekl3SWlCbWIyNTBMV1poYldsc2VUMGlRWEpwWVd3c0lFaGxiSFpsZEdsallTd2djMkZ1Y3kxelpYSnBaaUlnWm05dWRDMTNaV2xuYUhROUlqY3dNQ0lnWm05dWRDMXphWHBsUFNJeU5EQWlJR1pwYkd3OUlpTkZPRUE1TTBJaUlIUmxlSFF0WVc1amFHOXlQU0p0YVdSa2JHVWlQa2R5ZHp3dmRHVjRkRDQ4TDNOMlp6ND0iLCAic2l6ZXMiOiAiNTEyeDUxMiIsICJ0eXBlIjogImltYWdlL3N2Zyt4bWwiLCAicHVycG9zZSI6ICJtYXNrYWJsZSJ9XX0=">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9Ijk2IiBmaWxsPSIjMEEwQjBEIi8+PHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iNDgwIiBoZWlnaHQ9IjQ4MCIgcng9Ijg0IiBmaWxsPSJub25lIiBzdHJva2U9IiMyNjJBMzEiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjI1NiIgeT0iMzIwIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIyNDAiIGZpbGw9IiNFOEE5M0IiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkdydzwvdGV4dD48L3N2Zz4=">
+<meta name="apple-mobile-web-app-title" content="Grw">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0B0D;
+    --surface:#15171C;
+    --surface-2:#1D2026;
+    --line:#262A31;
+    --text:#EDEEF0;
+    --text-dim:#8B909A;
+    --text-faint:#565B64;
+    --amber:#E8A93B;
+    --amber-dim:#3A2F1A;
+    --sage:#4FA37A;
+    --sage-dim:#1B2B22;
+    --terracotta:#C4644B;
+    --terracotta-dim:#2E1D18;
+  }
+  /* Violet theme — inspired by ZillOut's dark nightlife-platform aesthetic */
+  body.theme-violet{
+    --bg:#0A0A12;
+    --surface:#15141F;
+    --surface-2:#1D1C2C;
+    --line:#28273A;
+    --amber:#8B7CF6;
+    --amber-dim:#241F42;
+  }
+  body.theme-violet .gauge-fill{ background: linear-gradient(90deg, var(--sage), var(--amber)); }
+  *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent;}
+  html{height:100%;}
+  html,body{overflow-x:hidden; width:100%;}
+  body{
+    background:
+      radial-gradient(ellipse 900px 500px at 50% -10%, rgba(232,169,59,0.06), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:76px;
+    min-height:100vh;
+    min-height:-webkit-fill-available;
+  }
+  body.theme-violet{
+    background:
+      radial-gradient(ellipse 900px 500px at 50% -10%, rgba(139,124,246,0.10), transparent 60%),
+      var(--bg);
+  }
+  .mono{font-family:'IBM Plex Mono','SF Mono',ui-monospace,monospace;}
+  .display{font-family:'Space Grotesk','Inter',sans-serif; font-weight:700; letter-spacing:-0.02em;}
+  .screen{animation:fadeUp .35s ease both;}
+  @keyframes fadeUp{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+  @media (prefers-reduced-motion: reduce){ .screen{animation:none;} }
+
+  header.top{
+    padding:20px 20px 14px; display:flex; align-items:center; justify-content:space-between;
+    border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--bg); z-index:10;
+  }
+  header.top .brand{display:flex; align-items:baseline; gap:8px;}
+  header.top .brand .mark{width:8px;height:8px;background:var(--amber);border-radius:1px; display:inline-block;}
+  header.top h1{font-size:15px; letter-spacing:0.08em; text-transform:uppercase; font-weight:600;}
+  header.top .sub{font-size:11px; color:var(--text-faint);}
+  #shareBtn{
+    background:none; border:1px solid var(--line); color:var(--text-dim);
+    padding:7px 12px; border-radius:6px; font-size:12px; display:none; align-items:center; gap:6px;
+    font-family:inherit; cursor:pointer;
+  }
+  #shareBtn.visible{display:flex;}
+  #shareBtn:active{background:var(--surface-2);}
+
+  .screen{display:none; padding:20px; padding-bottom:40px; max-width:560px; margin:0 auto; width:100%;}
+  .screen.active{display:block;}
+
+  /* ---- HOME ---- */
+  .greet-row{display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;}
+  .greet-text{font-size:20px; font-family:'Space Grotesk',sans-serif; font-weight:600;}
+  .greet-date{font-size:12px; color:var(--text-faint); margin-top:2px;}
+  .streak-pill{background:var(--surface); border:1px solid var(--line); color:var(--amber); font-size:12px; font-weight:600; padding:7px 12px; border-radius:20px; font-family:'IBM Plex Mono',monospace;}
+
+  .no-target-card{
+    display:none; background:var(--surface); border:1px dashed var(--line); border-radius:14px;
+    padding:22px 20px; text-align:center; margin-bottom:16px;
+  }
+  .no-target-card .ntc-icon{color:var(--text-faint); font-size:20px; margin-bottom:8px;}
+  .no-target-card .ntc-text{font-size:14px; font-weight:600; color:var(--text-dim); margin-bottom:4px;}
+  .no-target-card .ntc-sub{font-size:11.5px; color:var(--text-faint); line-height:1.5;}
+
+  .quick-actions{display:flex; gap:9px; margin:16px 0;}
+  .qa-btn{
+    flex:1; background:var(--surface); border:1px solid var(--line); color:var(--text-dim);
+    padding:13px 6px; border-radius:12px; display:flex; flex-direction:column; align-items:center; gap:6px;
+    font-family:inherit; font-size:10.5px; text-transform:uppercase; letter-spacing:0.03em;
+  }
+  .qa-btn svg{width:18px; height:18px;}
+  .qa-btn:active{background:var(--surface-2);}
+  .qa-btn.done{color:var(--sage); border-color:#2A4A3A; background:var(--sage-dim);}
+
+  .section-title-row{display:flex; justify-content:space-between; align-items:center; margin:22px 0 10px;}
+  .mini-share{background:none; border:1px solid var(--line); color:var(--text-dim); font-size:11px; padding:6px 10px; border-radius:7px; font-family:inherit;}
+
+  .gauge-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:14px;
+    padding:22px 20px; margin-bottom:16px;
+  }
+  .gauge-label{font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-faint); margin-bottom:4px;}
+  .gauge-amt{font-size:36px; display:flex; align-items:baseline; gap:9px; margin-bottom:2px; font-family:'Space Grotesk',sans-serif; font-weight:600; letter-spacing:-0.01em;}
+  .gauge-amt .of{font-size:15px; color:var(--text-dim); font-weight:400; font-family:'IBM Plex Mono',monospace;}
+  .gauge-track{
+    height:12px; background:var(--surface-2); border-radius:3px; margin:16px 0 10px; overflow:hidden;
+    position:relative; border:1px solid var(--line);
+    background-image:repeating-linear-gradient(90deg, transparent, transparent calc(10% - 1px), rgba(255,255,255,0.05) calc(10% - 1px), rgba(255,255,255,0.05) 10%);
+  }
+  .gauge-fill{height:100%; background:linear-gradient(90deg,var(--sage),var(--amber)); border-radius:2px; transition:width .6s cubic-bezier(.22,.9,.3,1); position:relative;}
+  .gauge-fill::after{content:''; position:absolute; right:0; top:0; bottom:0; width:2px; background:rgba(255,255,255,0.5);}
+  .gauge-meta{display:flex; justify-content:space-between; font-size:11px; color:var(--text-faint);}
+  .gauge-dates{display:flex; justify-content:space-between; font-size:11px; color:var(--text-faint); margin-top:12px; padding-top:12px; border-top:1px dashed var(--line);}
+
+  .stat-row{display:flex; gap:10px; margin-bottom:16px;}
+  .stat-box{flex:1; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px;}
+  .stat-box .n{font-size:21px; font-family:'Space Grotesk',sans-serif; font-weight:600;}
+  .stat-box .l{font-size:10.5px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.06em; margin-top:2px;}
+  .stat-box.highlight{background:var(--terracotta-dim); border-color:#4A2E24;}
+  .stat-box.highlight .n{color:var(--terracotta);}
+  .stat-box.highlight .l{color:#B8846F;}
+
+  .incentive-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-bottom:16px;
+  }
+  .incentive-top{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px;}
+  .incentive-label{font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-faint); margin-bottom:4px;}
+  .incentive-badge{font-size:11px; padding:4px 10px; border-radius:20px; font-weight:600; white-space:nowrap;}
+  .incentive-badge.poor{background:var(--terracotta-dim); color:var(--terracotta);}
+  .incentive-badge.average{background:var(--amber-dim); color:var(--amber);}
+  .incentive-badge.meets{background:#1a2a3a; color:#5b9bd5;}
+  .incentive-badge.exceeds{background:var(--sage-dim); color:var(--sage);}
+  .incentive-badge.exceptional{background:#2a1a3a; color:#b58bd5;}
+  .incentive-reward{font-size:28px; font-family:'Space Grotesk',sans-serif; font-weight:600; color:var(--sage);}
+  .incentive-sub{font-size:11px; color:var(--text-faint); margin-top:6px;}
+  .incentive-rating{font-size:16px; font-weight:600; font-family:'Space Grotesk',sans-serif;}
+  .incentive-table-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch;}
+  .incentive-table{width:100%; min-width:480px; border-collapse:collapse; font-size:11px; margin-top:4px;}
+  .incentive-table th{text-align:left; color:var(--text-faint); font-weight:500; padding:8px 6px; border-bottom:1px solid var(--line); text-transform:uppercase; letter-spacing:0.04em; font-size:9.5px;}
+  .incentive-table td{padding:9px 6px; border-bottom:1px solid var(--line); color:var(--text-dim);}
+  .incentive-table tr.current-tier td{color:var(--text); background:var(--surface-2); font-weight:600;}
+  .incentive-table tr:last-child td{border-bottom:none;}
+
+  .tier-poor{color:var(--terracotta) !important;}
+  .tier-average{color:var(--amber) !important;}
+  .tier-meets{color:#5b9bd5 !important;}
+  .tier-exceeds{color:var(--sage) !important;}
+  .tier-exceptional{color:#b58bd5 !important;}
+
+  .gst-breakdown{font-size:10.5px; color:var(--text-faint); margin-top:4px;}
+  .history-row{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-bottom:8px; display:flex; align-items:center; gap:12px;}
+  .history-row .hr-main{flex:1;}
+  .history-row .hr-title{font-size:13px; font-weight:600;}
+  .history-row .hr-sub{font-size:11px; color:var(--text-faint); margin-top:2px;}
+  .history-check{
+    display:flex; align-items:center; gap:6px; font-size:11px; padding:6px 10px; border-radius:8px; cursor:pointer;
+    border:1px solid var(--line); color:var(--text-faint); white-space:nowrap;
+  }
+  .history-check.received{background:var(--sage-dim); border-color:#2A4A3A; color:var(--sage);}
+  .ledger-row{display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--line); font-size:12.5px;}
+  .ledger-row:last-child{border-bottom:none;}
+  .ledger-row .lc-name{font-weight:600;}
+  .ledger-row .lc-city{font-size:10.5px; color:var(--text-faint); font-weight:400;}
+  .ledger-row .lc-nums{text-align:right; font-family:'IBM Plex Mono',monospace; font-size:11px;}
+  .ledger-row .lc-nums .c{color:var(--sage);}
+  .ledger-row .lc-nums .p{color:var(--terracotta);}
+
+  .eod-banner{
+    background:var(--amber-dim); border:1px solid #4A3A1E; border-radius:12px; padding:14px 16px;
+    display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;
+  }
+  .eod-banner .t{font-size:13px; color:var(--amber); font-weight:600;}
+  .eod-banner .s{font-size:11px; color:var(--text-dim); margin-top:2px;}
+  .eod-banner button{
+    background:var(--amber); color:#1a1204; border:none; padding:8px 14px; border-radius:7px;
+    font-size:12px; font-weight:600; font-family:inherit;
+  }
+
+  .section-title{font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-faint); margin:22px 0 10px;}
+  .poa-mini{background:var(--surface); border:1px solid var(--line); border-radius:12px; overflow:hidden;}
+  .poa-mini-row{display:flex; align-items:center; gap:10px; padding:12px 14px; border-bottom:1px solid var(--line); font-size:13px; cursor:pointer;}
+  .poa-mini-row:last-child{border-bottom:none;}
+  .poa-mini-row:active{background:var(--surface-2);}
+  .poa-mini-row .mark{color:var(--sage); width:14px; flex-shrink:0;}
+  .poa-mini-row.done .txt{color:var(--text-faint); text-decoration:line-through;}
+  .empty{color:var(--text-faint); font-size:13px; padding:20px; text-align:center; border:1px dashed var(--line); border-radius:12px;}
+
+  /* ---- ATTENDANCE ---- */
+  .checkin-card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:24px 20px; text-align:center; margin-bottom:18px;}
+  .checkin-status{font-size:13px; color:var(--text-dim); margin-bottom:16px;}
+  .checkin-status.marked{color:var(--sage);}
+  .bigbtn{
+    width:100%; padding:16px; border-radius:12px; border:none; font-size:15px; font-weight:600;
+    font-family:inherit; cursor:pointer;
+  }
+  .bigbtn.primary{background:var(--amber); color:#1a1204;}
+  .bigbtn.marked{background:var(--sage-dim); color:var(--sage); border:1px solid #2A4A3A;}
+  .streak-strip{display:flex; gap:6px; margin:0 0 20px; padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:12px; align-items:center; justify-content:space-between;}
+  .streak-strip .streak-n{font-family:'Space Grotesk',sans-serif; font-size:18px; font-weight:600; color:var(--amber);}
+  .streak-strip .streak-l{font-size:10.5px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.06em;}
+  .streak-dots{display:flex; gap:5px;}
+  .streak-dot{width:9px; height:9px; border-radius:50%; background:var(--surface-2); border:1px solid var(--line);}
+  .streak-dot.on{background:var(--sage); border-color:var(--sage);}
+  .streak-dot.off{background:transparent; border:1px dashed var(--text-faint);}
+  .attend-log{margin-top:6px;}
+  .attend-row{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;}
+  .attend-row .d{font-size:13px; font-weight:600;}
+  .attend-row .t{font-size:11px; color:var(--text-faint); font-family:'IBM Plex Mono',monospace; margin-top:2px;}
+  .attend-row .gps{font-size:10px; color:var(--sage);}
+
+  .cal-card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px 14px; margin-bottom:20px;}
+  .cal-header{display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; padding:0 4px;}
+  .cal-header button{background:var(--surface-2); border:1px solid var(--line); color:var(--text-dim); width:28px; height:28px; border-radius:8px; font-size:14px;}
+  .cal-header .cal-title{font-size:13px; font-weight:600; font-family:'Space Grotesk',sans-serif;}
+  .cal-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:5px;}
+  .cal-dow{font-size:9px; color:var(--text-faint); text-align:center; text-transform:uppercase; padding-bottom:4px;}
+  .cal-day{
+    aspect-ratio:1; border-radius:8px; display:flex; align-items:center; justify-content:center;
+    font-size:11px; color:var(--text-dim); background:var(--surface-2); position:relative;
+  }
+  .cal-day.blank{background:transparent;}
+  .cal-day.present{background:var(--sage-dim); color:var(--sage); font-weight:600;}
+  .cal-day.absent{background:var(--terracotta-dim); color:var(--terracotta);}
+  .cal-day.weekly-off{background:transparent; border:1px dashed var(--line); color:var(--text-faint);}
+  .cal-day.future{color:var(--text-faint); background:var(--surface-2); opacity:0.5;}
+  .cal-day.today{box-shadow:0 0 0 1.5px var(--amber);}
+  .cal-legend{display:flex; gap:14px; margin-top:14px; flex-wrap:wrap; justify-content:center;}
+  .cal-legend-item{display:flex; align-items:center; gap:5px; font-size:10px; color:var(--text-faint);}
+  .cal-legend-dot{width:8px; height:8px; border-radius:3px;}
+
+  /* ---- POA ---- */
+  .poa-input-row{display:flex; gap:8px; margin-bottom:12px;}
+  .poa-input-row input{
+    flex:1; background:var(--surface); border:1px solid var(--line); color:var(--text);
+    padding:12px 14px; border-radius:10px; font-size:14px; font-family:inherit;
+  }
+  .poa-input-row input:focus{outline:none; border-color:var(--amber);}
+  .poa-input-row button{background:var(--amber); color:#1a1204; border:none; width:44px; border-radius:10px; font-size:20px; font-weight:600;}
+  .chips{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:18px;}
+  .chip{
+    background:var(--surface-2); border:1px solid var(--line); color:var(--text-dim);
+    padding:6px 11px; border-radius:20px; font-size:11.5px; cursor:pointer;
+  }
+  .poa-list{background:var(--surface); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin-bottom:20px;}
+  .poa-row{display:flex; align-items:center; gap:12px; padding:13px 14px; border-bottom:1px solid var(--line);}
+  .poa-row:last-child{border-bottom:none;}
+  .poa-check{width:20px; height:20px; border-radius:6px; border:1.5px solid var(--text-faint); flex-shrink:0; display:flex; align-items:center; justify-content:center; cursor:pointer;}
+  .poa-check.checked{background:var(--sage); border-color:var(--sage);}
+  .poa-check.checked::after{content:'✓'; color:#0A0B0D; font-size:12px; font-weight:700;}
+  .poa-text{flex:1; font-size:13.5px;}
+  .poa-text.done{color:var(--text-faint); text-decoration:line-through;}
+  .poa-del{color:var(--text-faint); font-size:16px; padding:4px;}
+  .poa-row-wrap{border-bottom:1px solid var(--line);}
+  .poa-row-wrap:last-child{border-bottom:none;}
+  .poa-row-wrap .poa-row{border-bottom:none;}
+  .poa-note-line{padding:0 14px 12px 46px; font-size:11.5px; color:var(--text-faint); font-style:italic; line-height:1.4;}
+  .poa-note-btn{color:var(--text-faint); font-size:13px; padding:4px; cursor:pointer;}
+  .note-textarea{
+    width:100%; background:var(--surface-2); border:1px solid var(--line); color:var(--text);
+    padding:11px 13px; border-radius:9px; font-size:13px; font-family:inherit; min-height:80px; resize:vertical;
+  }
+  .note-textarea:focus{outline:none; border-color:var(--amber);}
+
+  .tab-switch{display:flex; background:var(--surface-2); border-radius:10px; padding:3px; margin-bottom:16px;}
+  .tab-switch button{flex:1; background:none; border:none; color:var(--text-faint); padding:9px; border-radius:8px; font-size:12px; font-family:inherit; font-weight:600;}
+  .tab-switch button.active{background:var(--surface); color:var(--amber);}
+  .summary-row{display:flex; justify-content:space-between; padding:11px 0; border-bottom:1px solid var(--line); font-size:13px;}
+  .summary-row .lbl{color:var(--text-dim);}
+  .summary-row .val{font-family:'IBM Plex Mono',monospace; font-weight:600;}
+  .live-summary{
+    background:var(--surface-2); border:1px solid var(--line); border-radius:12px; padding:14px 16px;
+    font-size:12px; line-height:1.8; color:var(--text-dim); white-space:pre-wrap; margin-bottom:24px;
+  }
+
+  /* ---- CLIENTS ---- */
+  .fab-row{display:flex; justify-content:flex-end; margin-bottom:14px;}
+  .addbtn{background:var(--amber); color:#1a1204; border:none; padding:9px 16px; border-radius:9px; font-size:12.5px; font-weight:700; font-family:inherit; display:flex; align-items:center; gap:6px;}
+  .client-card{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:15px 16px; margin-bottom:10px;}
+  .client-top{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;}
+  .client-name{font-size:15px; font-weight:600;}
+  .client-city{font-size:11px; color:var(--text-faint); margin-top:1px;}
+  .client-shared{font-size:10px; background:var(--surface-2); color:var(--text-dim); padding:2px 7px; border-radius:5px;}
+  .client-bar{height:6px; background:var(--surface-2); border-radius:3px; overflow:hidden; margin:10px 0 8px;}
+  .client-bar-fill{height:100%; background:var(--sage);}
+  .client-nums{display:flex; justify-content:space-between; font-size:11.5px; font-family:'IBM Plex Mono',monospace;}
+  .client-nums .collected{color:var(--sage);}
+  .client-nums .pending{color:var(--terracotta);}
+  .client-actions{display:flex; gap:8px; margin-top:12px; padding-top:12px; border-top:1px solid var(--line);}
+  .client-actions button{flex:1; background:var(--surface-2); border:1px solid var(--line); color:var(--text-dim); padding:8px; border-radius:8px; font-size:11.5px; font-family:inherit;}
+
+  .potential-card{background:var(--surface); border:1px solid var(--line); border-left:2px solid var(--amber); border-radius:10px; padding:14px 16px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;}
+  .potential-card .name{font-size:14px; font-weight:600;}
+  .potential-card .meta{font-size:11px; color:var(--text-faint); margin-top:2px;}
+  .convert-btn{background:var(--sage-dim); color:var(--sage); border:1px solid #2A4A3A; padding:7px 12px; border-radius:8px; font-size:11px; font-weight:600; font-family:inherit;}
+
+  /* ---- PROFILE ---- */
+  .profile-card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px;}
+  .field{margin-bottom:16px;}
+  .field label{font-size:11px; text-transform:uppercase; letter-spacing:0.07em; color:var(--text-faint); display:block; margin-bottom:6px;}
+  .field input, .field select{
+    width:100%; background:var(--surface-2); border:1px solid var(--line); color:var(--text);
+    padding:11px 13px; border-radius:9px; font-size:14px; font-family:inherit;
+  }
+  .field input:focus, .field select:focus{outline:none; border-color:var(--amber);}
+  .save-note{font-size:11px; color:var(--sage); text-align:center; margin-top:10px; opacity:0; transition:opacity .3s;}
+  .save-note.show{opacity:1;}
+
+  /* ---- NAV ---- */
+  nav.bottom{
+    position:fixed; bottom:0; left:0; right:0; background:var(--surface); border-top:1px solid var(--line);
+    display:flex; padding:6px 4px calc(6px + env(safe-area-inset-bottom)); z-index:10;
+  }
+  nav.bottom button{
+    flex:1; background:none; border:none; color:var(--text-faint); padding:8px 2px;
+    display:flex; flex-direction:column; align-items:center; gap:4px; font-family:inherit; font-size:9.5px;
+    text-transform:uppercase; letter-spacing:0.04em;
+  }
+  nav.bottom button.active{color:var(--amber);}
+  nav.bottom button svg{width:19px; height:19px;}
+
+  /* ---- MODAL ---- */
+  .modal-bg{position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:50; display:none; align-items:flex-end;}
+  .modal-bg.open{display:flex;}
+  .modal{background:var(--surface); border-radius:18px 18px 0 0; padding:22px 20px calc(22px + env(safe-area-inset-bottom)); width:100%; max-height:85vh; overflow-y:auto; border-top:1px solid var(--line);}
+  .modal h3{font-size:15px; margin-bottom:16px; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-dim);}
+  .modal-actions{display:flex; gap:10px; margin-top:6px;}
+  .modal-actions button{flex:1; padding:13px; border-radius:10px; border:none; font-size:13px; font-weight:600; font-family:inherit;}
+  .modal-actions .cancel{background:var(--surface-2); color:var(--text-dim);}
+  .modal-actions .confirm{background:var(--amber); color:#1a1204;}
+
+  ::placeholder{color:var(--text-faint);}
+
+  .toast{
+    position:fixed; bottom:88px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:var(--surface-2); border:1px solid var(--line); color:var(--text);
+    padding:11px 18px; border-radius:10px; font-size:12.5px; z-index:100;
+    opacity:0; transition:all .3s ease; pointer-events:none; box-shadow:0 8px 24px rgba(0,0,0,0.4);
+    display:flex; align-items:center; gap:8px;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+  .toast .dot{width:6px; height:6px; border-radius:50%; background:var(--sage);}
+
+  /* ---------- SPLASH / LOADER ---------- */
+  #splashScreen{
+    position:fixed; inset:0; z-index:999; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    background:var(--bg); transition:opacity .5s ease, visibility .5s ease;
+  }
+  #splashScreen.hide{ opacity:0; visibility:hidden; pointer-events:none; }
+  .splash-mark{
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:44px; letter-spacing:-0.02em;
+    color:var(--text); position:relative; z-index:2;
+  }
+  .splash-bar{
+    width:2px; height:120px; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    background:linear-gradient(180deg, transparent, var(--amber), transparent);
+    animation:splashPulse 1.4s ease-in-out infinite; opacity:0.5;
+  }
+  @keyframes splashPulse{
+    0%,100%{ transform:translate(-50%,-50%) scaleY(1); opacity:0.35; }
+    50%{ transform:translate(-50%,-50%) scaleY(1.6); opacity:0.8; }
+  }
+  .splash-sub{ margin-top:14px; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-faint); position:relative; z-index:2; }
+</style>
+</head>
+<body>
+
+<div id="splashScreen">
+  <div class="splash-bar"></div>
+  <div class="splash-mark">Grw</div>
+  <div class="splash-sub">Field Tracker</div>
+</div>
+
+
+<header class="top">
+  <div class="brand"><span class="mark"></span><h1 id="headerTitle">Home</h1></div>
+  <button id="shareBtn" onclick="sharePOA()">↗ Share</button>
+</header>
+
+<!-- HOME -->
+<section class="screen active" id="screen-home">
+  <div class="greet-row">
+    <div>
+      <div class="greet-text" id="greetText">Good evening</div>
+      <div class="greet-date" id="greetDate">—</div>
+    </div>
+    <div class="streak-pill" id="homeStreakPill">0🔥</div>
+  </div>
+
+  <div id="targetRoleBlock">
+    <div class="gauge-card" id="targetSection">
+      <div class="gauge-label">Target Progress <span id="gstNote" style="text-transform:none; letter-spacing:0; color:var(--text-faint);"></span></div>
+      <div class="gauge-amt"><span id="homeCollected">₹0</span><span class="of mono" id="homeTargetOf">/ ₹0</span></div>
+      <div class="gauge-track"><div class="gauge-fill" id="homeGaugeFill" style="width:0%"></div></div>
+      <div class="gauge-meta"><span id="homePct">0%</span><span id="homeRemaining">₹0 remaining</span></div>
+      <div class="gauge-dates"><span id="homeStartDate">This month</span><span id="homeDaysLeft">—</span></div>
+      <div class="gst-breakdown" style="text-align:center; margin-top:8px;">Based on deal value (not amount collected)</div>
+    </div>
+
+    <div class="no-target-card" id="noTargetCard">
+      <div class="ntc-icon">◇</div>
+      <div class="ntc-text">No target set for this month</div>
+      <div class="ntc-sub">Set your monthly target on the Clients page → Incentive tab.</div>
+    </div>
+
+    <div class="incentive-card" id="incentiveCard" style="display:none;">
+      <div class="incentive-top">
+        <div>
+          <div class="incentive-label">My Incentive</div>
+          <div class="incentive-reward" id="incReward">₹0</div>
+        </div>
+        <div class="incentive-badge" id="incBadge">—</div>
+      </div>
+      <div class="incentive-sub" id="incSub">Achievement 0%</div>
+      <div class="incentive-sub" id="potIncSub" style="color:var(--amber); margin-top:8px;"></div>
+    </div>
+  </div>
+
+  <div class="quick-actions">
+    <button class="qa-btn" id="qaAttend" onclick="quickMarkAttendance()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+      <span id="qaAttendLabel">Check In</span>
+    </button>
+    <button class="qa-btn" id="qaAddClient" onclick="openModal('client')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 014-4h4a4 4 0 014 4v2"/><path d="M17 8v6M14 11h6"/></svg>
+      <span>Add Client</span>
+    </button>
+    <button class="qa-btn" onclick="go('poa')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+      <span>Add POA</span>
+    </button>
+  </div>
+
+  <div class="stat-row" id="statRow1">
+    <div class="stat-box" id="statClientsBox"><div class="n" id="statClients">0</div><div class="l">Clients</div></div>
+    <div class="stat-box highlight" id="statPendingBox"><div class="n" id="statPending">₹0</div><div class="l">Pending</div></div>
+    <div class="stat-box"><div class="n" id="statPOA">0/0</div><div class="l">POA Today</div></div>
+  </div>
+  <div class="stat-row" id="statRow2">
+    <div class="stat-box"><div class="n" id="statPotential">0</div><div class="l">Potential Leads</div></div>
+    <div class="stat-box"><div class="n" id="statPotentialAmt">₹0</div><div class="l">Potential Amount</div></div>
+    <div class="stat-box"><div class="n" id="statWeek">0%</div><div class="l">POA — 7 Day %</div></div>
+  </div>
+
+  <div class="eod-banner" id="eodBanner">
+    <div><div class="t">Log your EOD</div><div class="s" id="eodSub">Tick off today's POA before you close out</div></div>
+    <button onclick="go('poa')">Open</button>
+  </div>
+
+  <div class="section-title-row">
+    <div class="section-title" style="margin:0;" id="poaSectionTitle">Today's POA</div>
+    <button class="mini-share" onclick="sharePOA()">↗ Share</button>
+  </div>
+  <div class="poa-input-row" style="margin-bottom:12px;">
+    <input type="text" id="homePoaInput" placeholder="Quick add a task..." onkeydown="if(event.key==='Enter')homeAddPOA()">
+    <button onclick="homeAddPOA()">+</button>
+  </div>
+  <div class="poa-mini" id="homePoaMini"></div>
+
+  <div id="weekWorkBlock" style="display:none;">
+    <div class="section-title-row">
+      <div class="section-title" style="margin:0;">This Week</div>
+      <span class="incentive-sub" id="weekWorkSummary"></span>
+    </div>
+    <div class="poa-mini" id="weekWorkList"></div>
+  </div>
+</section>
+
+<!-- ATTENDANCE -->
+<!-- POA (incl. Attendance) -->
+<section class="screen" id="screen-poa">
+  <div class="tab-switch">
+    <button class="active" onclick="poaTab('today')" id="poaTabToday">Today</button>
+    <button onclick="poaTab('attendance')" id="poaTabAttendance">Attendance</button>
+    <button onclick="poaTab('summary')" id="poaTabSummary">Summary</button>
+  </div>
+
+  <div id="poaTodayView">
+    <div class="poa-input-row">
+      <input type="text" id="poaInput" placeholder="Add a task..." onkeydown="if(event.key==='Enter')addPOA()">
+      <button onclick="addPOA()">+</button>
+    </div>
+    <div class="chips" id="poaChips"></div>
+    <div class="poa-list" id="poaList"></div>
+    <button class="mini-share" onclick="syncPOAWithGoogleTasks()" style="width:100%; margin:10px 0 4px; padding:10px;">↻ Sync with Google Tasks</button>
+
+    <div class="section-title-row">
+      <div class="section-title" style="margin:0;">Live Summary (text)</div>
+      <button class="mini-share" onclick="sharePOA()">↗ Share</button>
+    </div>
+    <div class="live-summary mono" id="liveSummary"></div>
+  </div>
+
+  <div id="poaAttendanceView" style="display:none;">
+    <div class="checkin-card">
+      <div class="checkin-status" id="attStatus">Not checked in today</div>
+      <button class="bigbtn primary" id="attBtn" onclick="markAttendance()">Check In</button>
+    </div>
+    <div class="streak-strip" id="streakStrip"></div>
+
+    <div id="visitLogBlock" style="display:none;">
+      <div class="section-title-row">
+        <div class="section-title" style="margin:0;">Site Visits — Today</div>
+        <button class="mini-share" onclick="openLogVisitModal()">+ Log Visit</button>
+      </div>
+      <div class="poa-mini" id="visitLogList" style="margin-bottom:20px;"></div>
+    </div>
+
+    <div class="cal-card">
+      <div class="cal-header">
+        <button onclick="calNav(-1)">‹</button>
+        <div class="cal-title" id="calTitle">—</div>
+        <button onclick="calNav(1)">›</button>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-legend">
+        <div class="cal-legend-item"><span class="cal-legend-dot" style="background:var(--sage-dim); border:1px solid var(--sage);"></span>Present</div>
+        <div class="cal-legend-item"><span class="cal-legend-dot" style="background:var(--surface-2); border:1px solid var(--line); opacity:0.6;"></span>Not Logged</div>
+        <div class="cal-legend-item"><span class="cal-legend-dot" style="border:1px dashed var(--line);"></span>Weekly Off</div>
+      </div>
+    </div>
+
+    <div class="section-title-row">
+      <div class="section-title" style="margin:0;">Log</div>
+      <button class="mini-share" onclick="shareMonthlyReport()">↗ Share Monthly Report</button>
+    </div>
+    <div class="attend-log" id="attendLog"></div>
+  </div>
+
+  <div id="poaSummaryView" style="display:none;">
+    <div class="tab-switch">
+      <button class="active" onclick="summaryTab('daily')" id="sumTabDaily">Daily</button>
+      <button onclick="summaryTab('weekly')" id="sumTabWeekly">Weekly</button>
+      <button onclick="summaryTab('monthly')" id="sumTabMonthly">Monthly</button>
+    </div>
+    <div id="summaryContent"></div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section class="screen" id="screen-clients">
+  <div class="tab-switch">
+    <button class="active" onclick="clientTab('my')" id="clientTabMy">Clients</button>
+    <button onclick="clientTab('potential')" id="clientTabPotential">Potential</button>
+    <button onclick="clientTab('incentive')" id="clientTabIncentive">Incentive</button>
+    <button onclick="clientTab('history')" id="clientTabHistory">History</button>
+  </div>
+
+  <div id="myClientsView">
+    <div class="fab-row"><button class="mini-share" onclick="shareTargetAndPipeline()" style="margin-right:8px;">↗ Share Report</button><button class="addbtn" onclick="openModal('client')">+ Add Client</button></div>
+    <div id="clientList"></div>
+  </div>
+
+  <div id="potentialView" style="display:none;">
+    <div class="fab-row"><button class="mini-share" onclick="shareTargetAndPipeline()" style="margin-right:8px;">↗ Share Report</button><button class="addbtn" onclick="openModal('potential')">+ Add Potential</button></div>
+    <div id="potentialList"></div>
+  </div>
+
+  <div id="incentiveView" style="display:none;"></div>
+  <div id="clientHistoryView" style="display:none;"></div>
+</section>
+
+<!-- PROFILE -->
+<section class="screen" id="screen-profile">
+  <div class="profile-card">
+    <div class="field"><label>Name</label><input type="text" id="pName" oninput="markProfileDirty()"></div>
+    <div class="field"><label>Employee ID</label><input type="text" id="pEmpId" oninput="markProfileDirty()"></div>
+    <div class="field"><label>Designation</label><input type="text" id="pDesig" oninput="markProfileDirty()"></div>
+    <div class="field"><label>Role</label>
+      <select id="pTeam" onchange="markProfileDirty()">
+        <option value="Sales">Sales</option>
+        <option value="Retention">Retention</option>
+        <option value="Business">Business</option>
+        <option value="Operations">Operations</option>
+        <option value="Product">Product</option>
+      </select>
+    </div>
+    <div class="field"><label>Weekly Off Day</label>
+      <select id="pWeeklyOff" onchange="markProfileDirty()">
+        <option value="0">Sunday</option><option value="1">Monday</option><option value="2">Tuesday</option>
+        <option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option>
+        <option value="6">Saturday</option>
+      </select>
+    </div>
+    <div class="field"><label>EOD Reminder Time</label><input type="time" id="pEodTime" oninput="markProfileDirty()"></div>
+    <div class="field">
+      <label>App Theme</label>
+      <div class="tab-switch" style="margin-bottom:0;">
+        <button type="button" class="active" id="themeBtnAmber" onclick="setTheme('amber')">Amber</button>
+        <button type="button" id="themeBtnViolet" onclick="setTheme('violet')">Violet</button>
+      </div>
+    </div>
+    <div class="field">
+      <label>Notifications</label>
+      <div id="notifStatus" style="font-size:12px; color:var(--text-dim); margin-bottom:8px;"></div>
+      <button type="button" id="notifBtn" onclick="enableNotifications()" style="width:100%; background:var(--surface-2); border:1px solid var(--line); color:var(--text); padding:11px; border-radius:9px; font-size:13px; font-family:inherit;">Enable Reminder Notifications</button>
+    </div>
+    <button class="bigbtn primary" onclick="saveProfile()">Save Profile</button>
+    <div class="save-note" id="saveNote">Saved</div>
+  </div>
+
+  <div class="section-title">Google Account</div>
+  <div class="profile-card" style="padding:16px;">
+    <div style="font-size:12px; color:var(--text-dim); margin-bottom:14px;">Connect Google to sync your POA tasks two-way with Google Tasks. You'll need your own OAuth Client ID (see setup instructions).</div>
+    <div class="field"><label>Google OAuth Client ID</label><input type="text" id="gClientId" placeholder="xxxxxxxxxx.apps.googleusercontent.com" oninput="markProfileDirty()"></div>
+    <div id="googleAuthStatus" style="font-size:12px; color:var(--text-dim); margin-bottom:10px;">Not connected</div>
+    <button type="button" id="googleSignInBtn" onclick="signInGoogle()" style="width:100%; background:var(--surface-2); border:1px solid var(--line); color:var(--text); padding:11px; border-radius:9px; font-size:13px; font-family:inherit;">Sign in with Google</button>
+  </div>
+
+  <div class="section-title">Data</div>
+  <div class="profile-card" style="padding:16px;">
+    <div style="font-size:12px; color:var(--text-dim); margin-bottom:14px;">Everything is stored only on this device. Back up regularly, or move to a new phone by restoring a backup.</div>
+    <div class="client-actions" style="margin-top:0; padding-top:0; border-top:none;">
+      <button onclick="exportData()">Export Backup</button>
+      <button onclick="document.getElementById('restoreInput').click()">Restore Backup</button>
+    </div>
+    <input type="file" id="restoreInput" accept="application/json" style="display:none" onchange="importData(event)">
+  </div>
+</section>
+
+<nav class="bottom">
+  <button class="active" onclick="go('home')" data-nav="home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Home
+  </button>
+  <button onclick="go('poa')" data-nav="poa">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>POA
+  </button>
+  <button onclick="go('clients')" data-nav="clients">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 014-4h4a4 4 0 014 4v2"/><path d="M17 11l2 2 4-4"/></svg>Clients
+  </button>
+  <button onclick="go('profile')" data-nav="profile">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0116 0v1"/></svg>Profile
+  </button>
+</nav>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modalBody"></div>
+</div>
+<div class="toast" id="toast"><span class="dot"></span><span id="toastMsg"></span></div>
+
+<script>
+/* ---------- STORAGE ---------- */
+const DB = {
+  get(k, d){ try{ const v = localStorage.getItem('ledger_'+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ localStorage.setItem('ledger_'+k, JSON.stringify(v)); }
+};
+let profile = DB.get('profile', {name:'',empId:'',desig:'',team:'Sales',eodTime:'19:00',weeklyOff:0,googleClientId:'434549614473-voh4vipv1hmq34074jomub0stgnah1ku.apps.googleusercontent.com'});
+let appTheme = DB.get('appTheme', 'amber');
+function applyTheme(t){
+  document.body.classList.toggle('theme-violet', t==='violet');
+  document.getElementById('themeBtnAmber')?.classList.toggle('active', t!=='violet');
+  document.getElementById('themeBtnViolet')?.classList.toggle('active', t==='violet');
+}
+function setTheme(t){
+  appTheme = t;
+  DB.set('appTheme', t);
+  applyTheme(t);
+  toast(t==='violet' ? 'Violet theme applied' : 'Amber theme applied');
+}
+applyTheme(appTheme);
+let monthlyTargets = DB.get('monthlyTargets', {}); // {'2026-08': {amount, start, end}} base (excl GST) target per month
+const TARGET_ROLES = ['Sales','Retention','Business'];
+const WORK_ROLES = ['Operations','Product'];
+function isTargetRole(){ return TARGET_ROLES.includes(profile.team); }
+function currentMonthKey(){ return todayKey().slice(0,7); }
+function getCurrentMonthTargetEntry(){
+  const raw = monthlyTargets[currentMonthKey()];
+  if(raw==null) return {amount:0, start:'', end:''};
+  if(typeof raw === 'number') return {amount:raw, start:'', end:''}; // backward-compat with old format
+  return {amount: Number(raw.amount)||0, start: raw.start||'', end: raw.end||''};
+}
+function getCurrentMonthTarget(){ return getCurrentMonthTargetEntry().amount; }
+let eodReviewed = DB.get('eodReviewed', {}); // { 'YYYY-MM-DD': true }
+let eodHistory = DB.get('eodHistory', {}); // { 'YYYY-MM-DD': summaryText }
+let clients = DB.get('clients', []);
+let potentials = DB.get('potentials', []);
+let poaDays = DB.get('poaDays', {}); // { 'YYYY-MM-DD': [{id,text,done}] }
+let freqPOA = DB.get('freqPOA', {}); // { text: count }
+let attendance = DB.get('attendance', []); // [{date, time, gps, photo}]
+let incentiveHistory = DB.get('incentiveHistory', []); // [{id,date,rating,achievementPct,reward,received}]
+let collectionLog = DB.get('collectionLog', []); // [{id,clientId,clientName,amount,date}]
+let visits = DB.get('visits', []); // [{id,date,time,note,gps}] - on-ground visit log, Operations role
+
+/* ---------- GOOGLE SIGN-IN + TASKS SYNC ---------- */
+let googleTokenClient = null;
+let googleAccessToken = null;
+let googleTokenExpiry = 0;
+let googleTaskListId = DB.get('googleTaskListId', null);
+
+function isGoogleTokenValid(){ return googleAccessToken && Date.now() < googleTokenExpiry - 5000; }
+
+function signInGoogle(){
+  if(!profile.googleClientId){ toast('Enter and save your Google Client ID first'); return; }
+  if(!window.google || !google.accounts || !google.accounts.oauth2){
+    toast('Google sign-in is still loading — try again in a moment');
+    return;
+  }
+  if(!googleTokenClient || googleTokenClient._clientId !== profile.googleClientId){
+    googleTokenClient = google.accounts.oauth2.initTokenClient({
+      client_id: profile.googleClientId,
+      scope: 'https://www.googleapis.com/auth/tasks',
+      callback: (resp)=>{
+        if(resp.error){ toast('Google sign-in failed: ' + resp.error); return; }
+        googleAccessToken = resp.access_token;
+        googleTokenExpiry = Date.now() + (Number(resp.expires_in)||3600)*1000;
+        DB.set('googleSignedIn', true);
+        renderGoogleAuthStatus();
+        toast('Signed in with Google');
+      }
+    });
+    googleTokenClient._clientId = profile.googleClientId;
+  }
+  googleTokenClient.requestAccessToken();
+}
+function renderGoogleAuthStatus(){
+  const el = document.getElementById('googleAuthStatus');
+  const btn = document.getElementById('googleSignInBtn');
+  if(!el || !btn) return;
+  if(isGoogleTokenValid()){
+    el.textContent = '✓ Connected to Google — POA can sync with Google Tasks';
+    btn.textContent = 'Reconnect';
+  } else if(DB.get('googleSignedIn', false)){
+    el.textContent = 'Session expired — sign in again to keep syncing';
+    btn.textContent = 'Sign in with Google';
+  } else {
+    el.textContent = 'Not connected';
+    btn.textContent = 'Sign in with Google';
+  }
+}
+async function gFetch(url, opts){
+  opts = opts || {};
+  opts.headers = Object.assign({}, opts.headers, {
+    'Authorization': 'Bearer ' + googleAccessToken,
+    'Content-Type': 'application/json'
+  });
+  const res = await fetch(url, opts);
+  if(!res.ok){ throw new Error('Google API error ' + res.status); }
+  return res.status === 204 ? null : res.json();
+}
+async function getOrCreateTaskList(){
+  if(googleTaskListId) return googleTaskListId;
+  const data = await gFetch('https://www.googleapis.com/tasks/v1/users/@me/lists');
+  let list = (data.items||[]).find(l=>l.title==='Grw POA');
+  if(!list){
+    list = await gFetch('https://www.googleapis.com/tasks/v1/users/@me/lists', {
+      method:'POST', body: JSON.stringify({title:'Grw POA'})
+    });
+  }
+  googleTaskListId = list.id;
+  DB.set('googleTaskListId', googleTaskListId);
+  return googleTaskListId;
+}
+async function syncPOAWithGoogleTasks(){
+  if(!profile.googleClientId){ toast('Connect Google in Profile first'); return; }
+  if(!isGoogleTokenValid()){ toast('Please sign in with Google first (Profile page)'); return; }
+  try{
+    const listId = await getOrCreateTaskList();
+    const key = todayKey();
+    const todayList = poaDays[key] || [];
+    let pushed=0, updated=0, pulled=0;
+
+    for(const item of todayList){
+      if(!item.gTaskId){
+        const created = await gFetch(`https://www.googleapis.com/tasks/v1/lists/${listId}/tasks`, {
+          method:'POST',
+          body: JSON.stringify({title:item.text, notes:item.note||'', status:item.done?'completed':'needsAction'})
+        });
+        item.gTaskId = created.id;
+        pushed++;
+      } else {
+        await gFetch(`https://www.googleapis.com/tasks/v1/lists/${listId}/tasks/${item.gTaskId}`, {
+          method:'PATCH',
+          body: JSON.stringify({title:item.text, notes:item.note||'', status:item.done?'completed':'needsAction'})
+        });
+        updated++;
+      }
+    }
+
+    const remote = await gFetch(`https://www.googleapis.com/tasks/v1/lists/${listId}/tasks?showCompleted=true&showHidden=true`);
+    const remoteItems = (remote && remote.items) || [];
+    const localIds = new Set(todayList.map(t=>t.gTaskId).filter(Boolean));
+    for(const rt of remoteItems){
+      if(rt.deleted || rt.hidden) continue;
+      if(!localIds.has(rt.id)){
+        todayList.push({
+          id: Date.now().toString(36)+Math.random().toString(36).slice(2,5),
+          text: rt.title || '(untitled)',
+          done: rt.status === 'completed',
+          note: rt.notes || '',
+          gTaskId: rt.id
+        });
+        pulled++;
+      }
+    }
+    poaDays[key] = todayList;
+    DB.set('poaDays', poaDays);
+    renderPOA(); renderHome();
+    toast(`Synced — ${pushed} added, ${updated} updated, ${pulled} pulled from Google Tasks`);
+  } catch(e){
+    console.error(e);
+    toast('Sync failed — try signing in again');
+    renderGoogleAuthStatus();
+  }
+}
+
+function toDateKey(d){
+  const y = d.getFullYear();
+  const m = String(d.getMonth()+1).padStart(2,'0');
+  const day = String(d.getDate()).padStart(2,'0');
+  return `${y}-${m}-${day}`;
+}
+function todayKey(){ return toDateKey(new Date()); }
+function fmtMoney(n){ n = Number(n)||0; return '₹' + n.toLocaleString('en-IN'); }
+function fmtDate(d){ return new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short'}); }
+
+/* ---------- NAV ---------- */
+const titles = {home:'Home', poa:'POA & Attendance', clients:'Clients', profile:'Profile'};
+function go(screen){
+  const onProfileNow = document.getElementById('screen-profile').classList.contains('active');
+  if(onProfileNow && profileDirty && screen!=='profile'){
+    promptSaveBeforeLeaving(screen);
+    return;
+  }
+  goForce(screen);
+}
+function goForce(screen){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+screen).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active', b.dataset.nav===screen));
+  document.getElementById('headerTitle').textContent = titles[screen];
+  document.getElementById('shareBtn').classList.toggle('visible', screen==='poa');
+  if(screen==='home') renderHome();
+  if(screen==='poa'){ renderPOA(); renderAttendance(); renderStreak(); renderCalendar(); renderVisitLog(); }
+  if(screen==='clients') renderClients();
+  if(screen==='profile') renderProfile();
+}
+function promptSaveBeforeLeaving(targetScreen){
+  const bg = document.getElementById('modalBg');
+  const body = document.getElementById('modalBody');
+  body.innerHTML = `
+    <h3>Unsaved Changes</h3>
+    <div style="font-size:13px; color:var(--text-dim); margin-bottom:16px;">You have unsaved changes on your Profile. Save before leaving?</div>
+    <div class="modal-actions">
+      <button class="cancel" onclick="closeModal()">Cancel</button>
+      <button class="cancel" onclick="discardProfileChanges('${targetScreen}')">Discard</button>
+      <button class="confirm" onclick="saveProfileAndGo('${targetScreen}')">Save</button>
+    </div>`;
+  bg.classList.add('open');
+}
+function discardProfileChanges(targetScreen){
+  profileDirty = false;
+  closeModal();
+  goForce(targetScreen);
+}
+function saveProfileAndGo(targetScreen){
+  saveProfile();
+  closeModal();
+  goForce(targetScreen);
+}
+
+/* ---------- GST HELPERS ---------- */
+const GST_RATE = 0.18;
+function stripGst(inclusiveAmt){ return (Number(inclusiveAmt)||0) / (1+GST_RATE); }
+function gstPortion(inclusiveAmt){ return (Number(inclusiveAmt)||0) - stripGst(inclusiveAmt); }
+function gross(baseAmt){ return (Number(baseAmt)||0) * (1+GST_RATE); }
+
+/* ---------- TARGET CALC ---------- */
+// Target is set MONTHLY on the Clients page (not on Profile), entered as BASE (pre-GST).
+// Deal/collected/pending values are entered GST-INCLUSIVE (as clients actually pay).
+// Target Amount shown to compare against collections = base target + 18% GST.
+function computeTarget(){
+  const targetBase = getCurrentMonthTarget();
+  const targetGross = gross(targetBase);
+  let counted = 0, pending = 0; // counted = GST-inclusive achieved amount, based on Deal Value
+  clients.forEach(c=>{
+    const deal = Number(c.deal)||0;
+    const shared = Number(c.shared)||100;
+    counted += deal * (shared/100);
+    pending += Number(c.pending)||0;
+  });
+  const countedBase = stripGst(counted);
+  const remaining = Math.max(targetGross - counted, 0);
+  const pct = targetGross>0 ? Math.min(100, (counted/targetGross)*100) : 0;
+  return {targetBase, targetGross, counted, countedBase, pending, remaining, pct};
+}
+
+/* ---------- INCENTIVE ---------- */
+// Incentive is always calculated on GST-EXCLUSIVE (base) values.
+const INCENTIVE_TIERS = [
+  {min:0,   score:1, rating:'Poor',              cls:'poor',    rTarget:0.00, rAbove:0.00},
+  {min:70,  score:2, rating:'Average',            cls:'average', rTarget:0.10, rAbove:0.00},
+  {min:90,  score:3, rating:'Meets Expectation',  cls:'meets',   rTarget:0.20, rAbove:0.00},
+  {min:120, score:4, rating:'Exceeds',            cls:'exceeds', rTarget:0.20, rAbove:0.25},
+  {min:150, score:5, rating:'Exceptional',        cls:'exceptional', rTarget:0.20, rAbove:0.30},
+];
+function computeIncentive(){
+  const t = computeTarget();
+  const achievementPct = t.targetBase>0 ? (t.countedBase/t.targetBase)*100 : 0;
+  let tier = INCENTIVE_TIERS[0];
+  for(const tr of INCENTIVE_TIERS){ if(achievementPct >= tr.min) tier = tr; }
+  const onTargetBase = Math.min(t.countedBase, t.targetBase); // reward on the achieved portion, capped at target
+  const aboveBase = Math.max(t.countedBase - t.targetBase, 0); // achieved beyond target
+  const grossReward = (tier.rTarget * onTargetBase) + (tier.rAbove * aboveBase); // as if all deals were New Sales
+
+  // Split achieved base by Type of Deal
+  let newSalesBase=0, renewalBase=0, marketingBase=0;
+  clients.forEach(c=>{
+    const shared = Number(c.shared)||100;
+    const base = stripGst(Number(c.deal)||0) * (shared/100);
+    const type = c.dealType || 'New Sales';
+    if(type==='Renewal Amount') renewalBase += base;
+    else if(type==='Marketing Amount') marketingBase += base;
+    else newSalesBase += base;
+  });
+  const targetAchieved = achievementPct >= 100;
+  // New Sales earns its proportional share of the rate-card reward.
+  const newSalesReward = t.countedBase>0 ? (newSalesBase/t.countedBase)*grossReward : 0;
+  // Renewal earns a flat 4% only once the overall target is achieved.
+  const renewalReward = targetAchieved ? renewalBase*0.04 : 0;
+  // Marketing never qualifies for incentive.
+  const marketingReward = 0;
+  const reward = newSalesReward + renewalReward + marketingReward;
+
+  return {achievementPct, tier, reward, countedBase:t.countedBase, targetBase:t.targetBase, onTargetBase, aboveBase,
+          newSalesBase, renewalBase, marketingBase, newSalesReward, renewalReward, marketingReward, targetAchieved, grossReward};
+}
+function computePotentialIncentive(){
+  const t = computeTarget();
+  const inc = computeIncentive();
+  let potNew=0, potRenewal=0, potMarketing=0;
+  potentials.forEach(p=>{
+    const base = stripGst(Number(p.amount)||0);
+    const type = p.dealType || 'New Sales';
+    if(type==='Renewal Amount') potRenewal += base;
+    else if(type==='Marketing Amount') potMarketing += base;
+    else potNew += base;
+  });
+  const combinedBase = t.countedBase + potNew + potRenewal + potMarketing;
+  const achievementPct2 = t.targetBase>0 ? (combinedBase/t.targetBase)*100 : 0;
+  let tier2 = INCENTIVE_TIERS[0];
+  for(const tr of INCENTIVE_TIERS){ if(achievementPct2 >= tr.min) tier2 = tr; }
+  const onTargetBase2 = Math.min(combinedBase, t.targetBase);
+  const aboveBase2 = Math.max(combinedBase - t.targetBase, 0);
+  const grossReward2 = (tier2.rTarget*onTargetBase2) + (tier2.rAbove*aboveBase2);
+  const combinedNewSalesBase = inc.newSalesBase + potNew;
+  const combinedRenewalBase = inc.renewalBase + potRenewal;
+  const targetAchieved2 = achievementPct2 >= 100;
+  const newSalesReward2 = combinedBase>0 ? (combinedNewSalesBase/combinedBase)*grossReward2 : 0;
+  const renewalReward2 = targetAchieved2 ? combinedRenewalBase*0.04 : 0;
+  const reward2 = newSalesReward2 + renewalReward2;
+  return {reward: reward2, achievementPct: achievementPct2, tier: tier2, delta: Math.max(reward2 - inc.reward, 0)};
+}
+function renderIncentiveCard(){
+  const hasTarget = isTargetRole() && getCurrentMonthTarget() > 0;
+  const card = document.getElementById('incentiveCard');
+  if(!hasTarget){ card.style.display='none'; return; }
+  card.style.display = 'block';
+  const inc = computeIncentive();
+  document.getElementById('incSub').textContent = `${inc.tier.rating} · Achievement ${inc.achievementPct.toFixed(0)}% (excl. GST)`;
+  const badge = document.getElementById('incBadge');
+  badge.textContent = inc.tier.rating;
+  badge.className = 'incentive-badge ' + inc.tier.cls;
+  document.getElementById('incReward').textContent = fmtMoney(inc.reward);
+
+  const potSub = document.getElementById('potIncSub');
+  if(potentials.length){
+    const pot = computePotentialIncentive();
+    potSub.textContent = pot.delta > 0
+      ? `Close your pipeline and your incentive could grow to ${fmtMoney(pot.reward)} (+${fmtMoney(pot.delta)})`
+      : `Pipeline closed would keep you at ${pot.tier.rating}`;
+  } else {
+    potSub.textContent = '';
+  }
+}
+
+
+
+/* ---------- HOME ---------- */
+function renderHome(){
+  const targetRole = isTargetRole();
+  const t = computeTarget();
+  const hasTarget = targetRole && getCurrentMonthTarget() > 0;
+
+  // Role-based section visibility
+  document.getElementById('targetRoleBlock').style.display = targetRole ? 'block' : 'none';
+  document.getElementById('qaAddClient').style.display = targetRole ? 'flex' : 'none';
+  document.getElementById('statClientsBox').style.display = targetRole ? 'block' : 'none';
+  document.getElementById('statPendingBox').style.display = (targetRole && hasTarget) ? 'block' : 'none';
+  document.getElementById('statRow2').style.display = targetRole ? 'flex' : 'none';
+  document.getElementById('weekWorkBlock').style.display = targetRole ? 'none' : 'block';
+  document.getElementById('poaSectionTitle').textContent = targetRole ? "Today's POA" : 'My Work Today';
+
+  if(targetRole){
+    document.getElementById('targetSection').style.display = hasTarget ? 'block' : 'none';
+    document.getElementById('noTargetCard').style.display = hasTarget ? 'none' : 'block';
+
+    if(hasTarget){
+      const inc = computeIncentive();
+      document.getElementById('homeCollected').textContent = fmtMoney(t.counted);
+      document.getElementById('homeCollected').className = 'tier-' + inc.tier.cls;
+      document.getElementById('homeTargetOf').textContent = '/ ' + fmtMoney(t.targetGross);
+      document.getElementById('gstNote').textContent = '(incl. 18% GST)';
+      document.getElementById('homeGaugeFill').style.width = t.pct + '%';
+      document.getElementById('homePct').textContent = t.pct.toFixed(0) + '%';
+      document.getElementById('homeRemaining').textContent = fmtMoney(t.remaining) + ' remaining';
+      document.getElementById('statPending').textContent = fmtMoney(t.pending);
+
+      const entry = getCurrentMonthTargetEntry();
+      document.getElementById('homeStartDate').textContent = entry.start ? ('Since '+fmtDate(entry.start)) : 'This month';
+      if(entry.end){
+        const days = Math.ceil((new Date(entry.end) - new Date())/86400000);
+        document.getElementById('homeDaysLeft').textContent = days>0 ? days+' days left' : (days===0 ? 'Ends today' : 'Period ended');
+      } else {
+        document.getElementById('homeDaysLeft').textContent = 'No end date';
+      }
+    }
+
+    document.getElementById('statClients').textContent = clients.length;
+    document.getElementById('statPotential').textContent = potentials.length;
+    const potentialAmt = potentials.reduce((sum,p)=> sum + (Number(p.amount)||0), 0);
+    document.getElementById('statPotentialAmt').textContent = fmtMoney(potentialAmt);
+  }
+
+  // greeting
+  const hr = new Date().getHours();
+  const greeting = hr<12 ? 'Good morning' : hr<17 ? 'Good afternoon' : 'Good evening';
+  document.getElementById('greetText').textContent = profile.name ? `${greeting}, ${profile.name.split(' ')[0]}` : greeting;
+  document.getElementById('greetDate').textContent = new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
+  document.getElementById('homeStreakPill').textContent = computeStreak() + '🔥';
+
+  // quick action attendance state
+  const attToday = attendance.find(a=>a.date===todayKey());
+  const qaBtn = document.getElementById('qaAttend');
+  const qaLabel = document.getElementById('qaAttendLabel');
+  if(attToday){ qaBtn.classList.add('done'); qaLabel.textContent = 'Checked In'; }
+  else { qaBtn.classList.remove('done'); qaLabel.textContent = 'Check In'; }
+
+  const today = poaDays[todayKey()] || [];
+  const doneCount = today.filter(x=>x.done).length;
+  document.getElementById('statPOA').textContent = doneCount + '/' + today.length;
+
+  // week completion
+  let wTotal=0, wDone=0;
+  for(let i=0;i<7;i++){
+    const d = new Date(); d.setDate(d.getDate()-i);
+    const list = poaDays[toDateKey(d)]||[];
+    wTotal += list.length; wDone += list.filter(p=>p.done).length;
+  }
+  document.getElementById('statWeek').textContent = wTotal ? Math.round(wDone/wTotal*100)+'%' : '—';
+
+  renderEodBanner(today, doneCount);
+  if(targetRole) renderIncentiveCard();
+
+  const mini = document.getElementById('homePoaMini');
+  mini.innerHTML = today.length ? today.map(p=>`<div class="poa-mini-row ${p.done?'done':''}" onclick="togglePOA('${p.id}')"><span class="mark">${p.done?'✓':'○'}</span><span class="txt">${escapeHtml(p.text)}</span></div>`).join('') : `<div class="empty">No tasks logged today yet — add one above</div>`;
+
+  if(!targetRole) renderWeekWork();
+}
+
+// Carry-forward: any task not marked done from earlier in the week (not today)
+// shows up in "This Week" so nothing gets silently lost when a day ends incomplete.
+function getWeekCarryOverTasks(){
+  const today = todayKey();
+  let items = [];
+  for(let i=1;i<7;i++){
+    const d = new Date(); d.setDate(d.getDate()-i);
+    const k = toDateKey(d);
+    const list = poaDays[k] || [];
+    list.forEach(p=>{ if(!p.done) items.push({...p, date:k}); });
+  }
+  return items;
+}
+function renderWeekWork(){
+  const carry = getWeekCarryOverTasks();
+  const list = document.getElementById('weekWorkList');
+  document.getElementById('weekWorkSummary').textContent = carry.length ? `${carry.length} carried over` : 'All caught up';
+  list.innerHTML = carry.length ? carry.map(p=>`
+    <div class="poa-mini-row" onclick="toggleAnyPOA('${p.date}','${p.id}')">
+      <span class="mark">○</span><span class="txt">${escapeHtml(p.text)} <span style="color:var(--text-faint); font-size:10.5px;">(${fmtDate(p.date)})</span></span>
+    </div>`).join('') : `<div class="empty">Nothing carried over from earlier this week</div>`;
+}
+function toggleAnyPOA(dateKey, id){
+  const list = poaDays[dateKey] || [];
+  const item = list.find(p=>p.id===id);
+  if(!item) return;
+  item.done = !item.done;
+  DB.set('poaDays', poaDays);
+  renderHome();
+  toast(item.done ? '✓ Marked done' : 'Marked pending');
+}
+
+function quickMarkAttendance(){
+  if(attendance.find(a=>a.date===todayKey())){ toast('Already checked in today'); return; }
+  markAttendance();
+}
+function homeAddPOA(){
+  const input = document.getElementById('homePoaInput');
+  const val = input.value.trim();
+  if(!val) return;
+  const key = todayKey();
+  if(!poaDays[key]) poaDays[key] = [];
+  poaDays[key].push({id: Date.now().toString(36), text: val, done:false, note:''});
+  freqPOA[val] = (freqPOA[val]||0) + 1;
+  DB.set('poaDays', poaDays); DB.set('freqPOA', freqPOA);
+  input.value = '';
+  renderHome();
+  toast('Task added');
+}
+
+function isEodDue(){
+  const t = profile.eodTime || '19:00';
+  const [h,m] = t.split(':').map(Number);
+  const now = new Date();
+  const target = new Date(); target.setHours(h,m,0,0);
+  return now >= target;
+}
+function renderEodBanner(today, doneCount){
+  const banner = document.getElementById('eodBanner');
+  const titleEl = banner.querySelector('.t');
+  const subEl = document.getElementById('eodSub');
+  const btn = banner.querySelector('button');
+  const reviewed = eodReviewed[todayKey()];
+  const due = isEodDue();
+
+  if(reviewed){
+    banner.style.background = 'var(--sage-dim)';
+    banner.style.borderColor = '#2A4A3A';
+    titleEl.textContent = 'EOD reviewed';
+    titleEl.style.color = 'var(--sage)';
+    subEl.textContent = 'Today\'s summary is logged';
+    btn.textContent = 'View Summary';
+    btn.style.background = 'var(--sage)'; btn.style.color='#0d1a12';
+    btn.onclick = ()=> showEodSummary(todayKey());
+  } else if(due){
+    banner.style.background = 'var(--amber-dim)';
+    banner.style.borderColor = '#4A3A1E';
+    titleEl.textContent = 'Time to review your EOD';
+    titleEl.style.color = 'var(--amber)';
+    subEl.textContent = today.length ? `${doneCount}/${today.length} tasks ticked — review & close the day` : 'No POA logged today — review to close the day';
+    btn.textContent = 'Review Now';
+    btn.style.background = 'var(--amber)'; btn.style.color='#1a1204';
+    btn.onclick = openEodReview;
+  } else {
+    banner.style.background = 'var(--amber-dim)';
+    banner.style.borderColor = '#4A3A1E';
+    titleEl.textContent = 'Log your EOD';
+    titleEl.style.color = 'var(--amber)';
+    subEl.textContent = today.length===0 ? 'No tasks added yet — plan your day' : (doneCount<today.length ? (today.length-doneCount)+' task(s) still open' : 'All done — review whenever ready');
+    btn.textContent = 'Open';
+    btn.style.background = 'var(--amber)'; btn.style.color='#1a1204';
+    btn.onclick = ()=> go('poa');
+  }
+}
+
+/* ---------- EOD REVIEW ---------- */
+function openEodReview(){
+  const list = poaDays[todayKey()] || [];
+  const bg = document.getElementById('modalBg');
+  const body = document.getElementById('modalBody');
+  body.innerHTML = `
+    <h3>Review Today's POA</h3>
+    <div id="eodReviewList">${list.length ? list.map(p=>`
+      <div class="poa-row">
+        <div class="poa-check ${p.done?'checked':''}" onclick="toggleEodItem('${p.id}')" data-id="${p.id}"></div>
+        <div class="poa-text ${p.done?'done':''}">${escapeHtml(p.text)}</div>
+      </div>`).join('') : `<div class="empty">No tasks were logged today</div>`}
+    </div>
+    <div class="modal-actions">
+      <button class="cancel" onclick="closeModal()">Not Yet</button>
+      <button class="confirm" onclick="finishEodReview()">Finish & Summarize</button>
+    </div>`;
+  bg.classList.add('open');
+}
+function toggleEodItem(id){
+  const list = poaDays[todayKey()] || [];
+  const item = list.find(p=>p.id===id);
+  if(item){
+    item.done = !item.done;
+    DB.set('poaDays', poaDays);
+    const row = document.querySelector(`.poa-check[data-id="${id}"]`);
+    row.classList.toggle('checked', item.done);
+    row.nextElementSibling.classList.toggle('done', item.done);
+  }
+}
+function finishEodReview(){
+  eodReviewed[todayKey()] = true;
+  DB.set('eodReviewed', eodReviewed);
+  closeModal();
+  renderHome();
+  showEodSummary(todayKey(), true);
+}
+function buildEodSummaryText(dateKey){
+  const list = poaDays[dateKey] || [];
+  const done = list.filter(p=>p.done);
+  const pending = list.filter(p=>!p.done);
+  const t = computeTarget();
+  const dateStr = new Date(dateKey).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+  let text = `EOD Summary — ${dateStr}\n\n`;
+  text += `POA: ${done.length}/${list.length} completed\n`;
+  if(done.length){ text += `\nCompleted:\n` + done.map(p=>'✓ '+p.text).join('\n') + '\n'; }
+  if(pending.length){ text += `\nPending / carried forward:\n` + pending.map(p=>'○ '+p.text).join('\n') + '\n'; }
+  if(isTargetRole() && getCurrentMonthTarget() > 0){
+    text += `\nTarget: ${fmtMoney(t.counted)} / ${fmtMoney(t.targetGross)} (${t.pct.toFixed(0)}%)`;
+  }
+  const attToday = attendance.find(a=>a.date===dateKey);
+  text += `\nAttendance: ${attToday ? 'Marked at '+attToday.time : 'Not marked'}`;
+  return text;
+}
+function showEodSummary(dateKey, isNew){
+  const text = buildEodSummaryText(dateKey);
+  if(isNew) eodHistory[dateKey] = text;
+  DB.set('eodHistory', eodHistory);
+  const bg = document.getElementById('modalBg');
+  const body = document.getElementById('modalBody');
+  body.innerHTML = `
+    <h3>EOD Summary</h3>
+    <div class="mono" style="white-space:pre-wrap; font-size:12.5px; line-height:1.7; background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:14px; margin-bottom:16px; color:var(--text-dim);">${escapeHtml(text)}</div>
+    <div class="modal-actions">
+      <button class="cancel" onclick="closeModal()">Close</button>
+      <button class="confirm" onclick="shareEodSummary('${dateKey}')">↗ Share</button>
+    </div>`;
+  bg.classList.add('open');
+}
+function shareEodSummary(dateKey){
+  const text = eodHistory[dateKey] || buildEodSummaryText(dateKey);
+  if(navigator.share){ navigator.share({title:'EOD Summary', text}).catch(()=>{}); }
+  else { navigator.clipboard.writeText(text).then(()=>toast('Summary copied to clipboard')).catch(()=>toast('Could not copy')); }
+}
+
+/* ---------- NOTIFICATION SCHEDULING ---------- */
+let eodNotifTimer;
+function enableNotifications(){
+  if(!('Notification' in window)){ toast('Notifications not supported on this browser'); return; }
+  Notification.requestPermission().then(perm=>{
+    renderNotifStatus();
+    if(perm==='granted'){ toast('Reminder notifications enabled'); scheduleEODNotification(); }
+    else if(perm==='denied'){ toast('Notifications blocked — enable in browser settings'); }
+  });
+}
+function renderNotifStatus(){
+  const el = document.getElementById('notifStatus');
+  const btn = document.getElementById('notifBtn');
+  if(!el) return;
+  if(!('Notification' in window)){ el.textContent = 'Not supported on this browser'; btn.style.display='none'; return; }
+  if(Notification.permission==='granted'){ el.textContent = '✓ Enabled — you\'ll get a reminder at your set time'; btn.style.display='none'; }
+  else if(Notification.permission==='denied'){ el.textContent = 'Blocked. Enable notifications for this site in your browser settings.'; btn.style.display='none'; }
+  else { el.textContent = 'Off — tap below to enable reminders'; btn.style.display='block'; }
+}
+function scheduleEODNotification(){
+  clearTimeout(eodNotifTimer);
+  if(!('Notification' in window) || Notification.permission!=='granted') return;
+  const t = profile.eodTime || '19:00';
+  const [h,m] = t.split(':').map(Number);
+  const now = new Date();
+  let target = new Date(); target.setHours(h,m,0,0);
+  if(target <= now) target.setDate(target.getDate()+1);
+  const ms = target - now;
+  eodNotifTimer = setTimeout(()=>{
+    if(!eodReviewed[todayKey()]){
+      new Notification('Review your POA', {body:"Tick off today's tasks and log your EOD summary."});
+    }
+    renderHome();
+    scheduleEODNotification(); // reschedule for next day
+  }, ms);
+}
+document.addEventListener('visibilitychange', ()=>{
+  if(!document.hidden){
+    if(document.getElementById('screen-home').classList.contains('active')) renderHome();
+  }
+});
+
+/* ---------- ATTENDANCE ---------- */
+/* ---------- VISIT LOG (Operations role) ---------- */
+function renderVisitLog(){
+  const block = document.getElementById('visitLogBlock');
+  if(profile.team !== 'Operations'){ block.style.display = 'none'; return; }
+  block.style.display = 'block';
+  const today = visits.filter(v=>v.date===todayKey()).sort((a,b)=>b.time.localeCompare(a.time));
+  const list = document.getElementById('visitLogList');
+  list.innerHTML = today.length ? today.map(v=>`
+    <div class="poa-mini-row" style="cursor:default;">
+      <span class="mark">📍</span>
+      <span class="txt">${escapeHtml(v.note)} <span style="color:var(--text-faint); font-size:10.5px;">— ${v.time}${v.gps?' · GPS':''}</span></span>
+    </div>`).join('') : `<div class="empty">No visits logged today yet</div>`;
+}
+function openLogVisitModal(){
+  const bg = document.getElementById('modalBg');
+  const body = document.getElementById('modalBody');
+  body.innerHTML = `
+    <h3>Log Visit</h3>
+    <div class="field"><label>Site / Location Note</label><input id="visitNoteInput" placeholder="e.g. Site A — inspection"></div>
+    <div class="modal-actions">
+      <button class="cancel" onclick="closeModal()">Cancel</button>
+      <button class="confirm" onclick="saveVisit()">Log Visit</button>
+    </div>`;
+  bg.classList.add('open');
+}
+function saveVisit(){
+  const note = document.getElementById('visitNoteInput').value.trim();
+  if(!note){ toast('Add a note for this visit'); return; }
+  const finish = (gps)=>{
+    const now = new Date();
+    visits.push({
+      id: Date.now().toString(36),
+      date: todayKey(),
+      time: now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}),
+      note,
+      gps: gps || null
+    });
+    DB.set('visits', visits);
+    closeModal();
+    renderVisitLog();
+    toast('Visit logged');
+  };
+  if(navigator.geolocation){
+    const safety = setTimeout(()=>finish(null), 6000);
+    try{
+      navigator.geolocation.getCurrentPosition(
+        pos => { clearTimeout(safety); finish({lat:pos.coords.latitude, lng:pos.coords.longitude}); },
+        () => { clearTimeout(safety); finish(null); },
+        {timeout:5000}
+      );
+    } catch(e){ clearTimeout(safety); finish(null); }
+  } else { finish(null); }
+}
+
+function renderAttendance(){
+  const rec = attendance.find(a=>a.date===todayKey());
+  const statusEl = document.getElementById('attStatus');
+  const btn = document.getElementById('attBtn');
+  if(rec){
+    statusEl.textContent = 'Checked in at ' + rec.time + (rec.gps ? ' · location logged' : '');
+    statusEl.classList.add('marked');
+    btn.textContent = '✓ Checked In';
+    btn.classList.add('marked'); btn.classList.remove('primary');
+    btn.disabled = true;
+  } else {
+    statusEl.textContent = 'Not checked in today';
+    statusEl.classList.remove('marked');
+    btn.textContent = 'Check In';
+    btn.classList.remove('marked'); btn.classList.add('primary');
+    btn.disabled = false;
+  }
+  const log = document.getElementById('attendLog');
+  const sorted = [...attendance].sort((a,b)=>b.date.localeCompare(a.date));
+  log.innerHTML = sorted.length ? sorted.map(a=>`
+    <div class="attend-row">
+      <div><div class="d">${fmtDate(a.date)}</div><div class="t">${a.time}</div></div>
+      <div class="gps">${a.gps ? '📍 logged' : ''}</div>
+    </div>`).join('') : `<div class="empty">No attendance records yet</div>`;
+}
+
+let attendanceInProgress = false;
+function markAttendance(){
+  if(attendanceInProgress) return;
+  if(attendance.find(a=>a.date===todayKey())){ toast('Already checked in today'); return; }
+  attendanceInProgress = true;
+  let settled = false;
+  const finish = (gps)=>{
+    if(settled) return;
+    settled = true;
+    const now = new Date();
+    attendance.push({
+      date: todayKey(),
+      time: now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}),
+      gps: gps || null
+    });
+    DB.set('attendance', attendance);
+    if(navigator.vibrate) navigator.vibrate(12);
+    attendanceInProgress = false;
+    renderAttendance(); renderHome();
+    toast('Checked in for today');
+  };
+  // safety net: if geolocation never calls back (blocked, unsupported context), don't leave the button stuck
+  const safetyTimer = setTimeout(()=> finish(null), 7000);
+  try{
+    if(navigator.geolocation){
+      navigator.geolocation.getCurrentPosition(
+        pos => { clearTimeout(safetyTimer); finish({lat:pos.coords.latitude, lng:pos.coords.longitude}); },
+        () => { clearTimeout(safetyTimer); finish(null); },
+        {timeout:6000}
+      );
+    } else { clearTimeout(safetyTimer); finish(null); }
+  } catch(e){ clearTimeout(safetyTimer); finish(null); }
+}
+
+function computeStreak(){
+  let streak = 0;
+  let d = new Date();
+  const attSet = new Set(attendance.map(a=>a.date));
+  const weeklyOff = profile.weeklyOff!=null ? Number(profile.weeklyOff) : null;
+  if(!attSet.has(todayKey())) d.setDate(d.getDate()-1);
+  while(true){
+    const k = toDateKey(d);
+    const isOff = weeklyOff!=null && d.getDay()===weeklyOff;
+    if(attSet.has(k)){ streak++; d.setDate(d.getDate()-1); }
+    else if(isOff){ d.setDate(d.getDate()-1); } // weekly off doesn't break streak, doesn't add to it either
+    else break;
+    if(streak>365) break;
+  }
+  return streak;
+}
+function renderStreak(){
+  const streak = computeStreak();
+  const el = document.getElementById('streakStrip');
+  const attSet = new Set(attendance.map(a=>a.date));
+  const weeklyOff = profile.weeklyOff!=null ? Number(profile.weeklyOff) : null;
+  let dots = '';
+  for(let i=6;i>=0;i--){
+    const d = new Date(); d.setDate(d.getDate()-i);
+    const k = toDateKey(d);
+    const isOff = weeklyOff!=null && d.getDay()===weeklyOff;
+    const cls = attSet.has(k) ? 'on' : (isOff ? 'off' : '');
+    dots += `<div class="streak-dot ${cls}" title="${isOff?'Weekly off':''}"></div>`;
+  }
+  el.innerHTML = `
+    <div><div class="streak-n">${streak} day${streak===1?'':'s'}</div><div class="streak-l">Current streak</div></div>
+    <div class="streak-dots">${dots}</div>`;
+}
+
+/* ---------- MONTHLY CALENDAR ---------- */
+let calOffset = 0; // months from current
+function calNav(dir){ calOffset += dir; renderCalendar(); }
+function renderCalendar(){
+  const base = new Date();
+  const viewDate = new Date(base.getFullYear(), base.getMonth()+calOffset, 1);
+  const year = viewDate.getFullYear(), month = viewDate.getMonth();
+  document.getElementById('calTitle').textContent = viewDate.toLocaleDateString('en-IN',{month:'long', year:'numeric'});
+
+  const attSet = new Set(attendance.map(a=>a.date));
+  const weeklyOff = profile.weeklyOff!=null ? Number(profile.weeklyOff) : null;
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month+1, 0).getDate();
+  const today = new Date(); today.setHours(0,0,0,0);
+
+  const dows = ['S','M','T','W','T','F','S'];
+  let html = dows.map(d=>`<div class="cal-dow">${d}</div>`).join('');
+  for(let i=0;i<firstDay;i++){ html += `<div class="cal-day blank"></div>`; }
+  for(let day=1; day<=daysInMonth; day++){
+    const d = new Date(year, month, day);
+    const k = toDateKey(d);
+    const isOff = weeklyOff!=null && d.getDay()===weeklyOff;
+    const isFuture = d > today;
+    const isToday = d.getTime()===today.getTime();
+    let cls = 'cal-day';
+    if(isToday) cls += ' today';
+    if(attSet.has(k)) cls += ' present';
+    else if(isOff) cls += ' weekly-off';
+    else cls += ' future'; // not logged — no data, no assumption of absence
+    html += `<div class="${cls}">${day}</div>`;
+  }
+  document.getElementById('calGrid').innerHTML = html;
+}
+
+/* ---------- POA ---------- */
+let poaView = 'today';
+function poaTab(v){
+  poaView = v;
+  document.getElementById('poaTabToday').classList.toggle('active', v==='today');
+  document.getElementById('poaTabAttendance').classList.toggle('active', v==='attendance');
+  document.getElementById('poaTabSummary').classList.toggle('active', v==='summary');
+  document.getElementById('poaTodayView').style.display = v==='today' ? 'block':'none';
+  document.getElementById('poaAttendanceView').style.display = v==='attendance' ? 'block':'none';
+  document.getElementById('poaSummaryView').style.display = v==='summary' ? 'block':'none';
+  if(v==='summary') summaryTab('daily');
+  if(v==='attendance'){ renderAttendance(); renderStreak(); renderCalendar(); renderVisitLog(); }
+}
+function renderPOA(){
+  const list = poaDays[todayKey()] || [];
+  const el = document.getElementById('poaList');
+  el.innerHTML = list.length ? list.map(p=>`
+    <div class="poa-row-wrap">
+      <div class="poa-row">
+        <div class="poa-check ${p.done?'checked':''}" onclick="togglePOA('${p.id}')"></div>
+        <div class="poa-text ${p.done?'done':''}">${escapeHtml(p.text)}</div>
+        <div class="poa-note-btn" onclick="openNoteEditor('${p.id}')" title="Add note">${p.note ? '📝' : '＋note'}</div>
+        <div class="poa-del" onclick="deletePOA('${p.id}')">✕</div>
+      </div>
+      ${p.note ? `<div class="poa-note-line">${escapeHtml(p.note)}</div>` : ''}
+    </div>`).join('') : `<div class="empty">No tasks yet — add your first one above</div>`;
+
+  const chips = Object.entries(freqPOA).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  document.getElementById('poaChips').innerHTML = chips.map(([text])=>`<div class="chip" onclick="quickAddPOA('${escapeAttr(text)}')">${escapeHtml(text)}</div>`).join('');
+
+  renderLiveSummary();
+}
+function openNoteEditor(id){
+  const list = poaDays[todayKey()] || [];
+  const item = list.find(p=>p.id===id);
+  if(!item) return;
+  const bg = document.getElementById('modalBg');
+  const body = document.getElementById('modalBody');
+  body.innerHTML = `
+    <h3>Note</h3>
+    <div style="font-size:13px; color:var(--text-dim); margin-bottom:12px;">${escapeHtml(item.text)}</div>
+    <textarea class="note-textarea" id="noteInput" placeholder="Add details, follow-up, or context...">${escapeHtml(item.note||'')}</textarea>
+    <div class="modal-actions">
+      <button class="cancel" onclick="closeModal()">Cancel</button>
+      <button class="confirm" onclick="saveNoteFor('${id}')">Save Note</button>
+    </div>`;
+  bg.classList.add('open');
+}
+function saveNoteFor(id){
+  const list = poaDays[todayKey()] || [];
+  const item = list.find(p=>p.id===id);
+  if(item){
+    item.note = document.getElementById('noteInput').value.trim();
+    DB.set('poaDays', poaDays);
+  }
+  closeModal();
+  renderPOA(); renderHome();
+}
+function renderLiveSummary(){
+  const el = document.getElementById('liveSummary');
+  const list = poaDays[todayKey()] || [];
+  const done = list.filter(p=>p.done).length;
+  const dateStr = new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+  if(!list.length){ el.textContent = `POA — ${dateStr}\n\nNo tasks added yet.`; return; }
+  let text = `POA — ${dateStr}\n\n`;
+  list.forEach(p=>{
+    text += (p.done?'✓ ':'○ ') + p.text + '\n';
+    if(p.note) text += '   ↳ ' + p.note + '\n';
+  });
+  text += `\n${done}/${list.length} completed`;
+  el.textContent = text;
+}
+function addPOA(text){
+  const input = document.getElementById('poaInput');
+  const val = (text!==undefined ? text : input.value).trim();
+  if(!val) return;
+  const key = todayKey();
+  if(!poaDays[key]) poaDays[key] = [];
+  poaDays[key].push({id: Date.now().toString(36), text: val, done:false, note:''});
+  freqPOA[val] = (freqPOA[val]||0) + 1;
+  DB.set('poaDays', poaDays); DB.set('freqPOA', freqPOA);
+  if(input) input.value = '';
+  renderPOA(); renderHome();
+}
+function quickAddPOA(text){ addPOA(text); }
+function togglePOA(id){
+  const list = poaDays[todayKey()] || [];
+  const item = list.find(p=>p.id===id);
+  if(item){
+    item.done = !item.done;
+    DB.set('poaDays', poaDays);
+    renderPOA(); renderHome();
+    if(item.done){
+      openTickNotePopup(id);
+    }
+  }
+}
+function openTickNotePopup(id){
+  const list = poaDays[todayKey()] || [];
+  const item = list.find(p=>p.id===id);
+  if(!item) return;
+  const bg = document.getElementById('modalBg');
+  const body = document.getElementById('modalBody');
+  body.innerHTML = `
+    <h3>✓ Task Done</h3>
+    <div style="font-size:13.5px; color:var(--text); margin-bottom:12px; font-weight:600;">${escapeHtml(item.text)}</div>
+    <textarea class="note-textarea" id="tickNoteInput" placeholder="Add a quick note (optional)...">${escapeHtml(item.note||'')}</textarea>
+    <div class="modal-actions">
+      <button class="cancel" onclick="skipTickNote('${id}')">Skip</button>
+      <button class="confirm" onclick="saveTickNote('${id}')">Save</button>
+    </div>`;
+  bg.classList.add('open');
+}
+function afterTickNoteClose(id){
+  const list = poaDays[todayKey()] || [];
+  const done = list.filter(p=>p.done).length;
+  const left = list.length - done;
+  toast(left>0 ? `✓ ${done}/${list.length} done — ${left} left` : `✓ All ${list.length} tasks done for today`);
+}
+function skipTickNote(id){
+  closeModal();
+  afterTickNoteClose(id);
+}
+function saveTickNote(id){
+  const list = poaDays[todayKey()] || [];
+  const item = list.find(p=>p.id===id);
+  if(item){
+    item.note = document.getElementById('tickNoteInput').value.trim();
+    DB.set('poaDays', poaDays);
+    renderPOA(); renderHome();
+  }
+  closeModal();
+  afterTickNoteClose(id);
+}
+function deletePOA(id){
+  poaDays[todayKey()] = (poaDays[todayKey()]||[]).filter(p=>p.id!==id);
+  DB.set('poaDays', poaDays); renderPOA(); renderHome();
+}
+
+function summaryTab(v){
+  ['Daily','Weekly','Monthly'].forEach(x=>document.getElementById('sumTab'+x).classList.toggle('active', x.toLowerCase()===v));
+  const content = document.getElementById('summaryContent');
+  const now = new Date();
+  let rows = [];
+  if(v==='daily'){
+    const list = poaDays[todayKey()]||[];
+    rows.push(['Total tasks', list.length]);
+    rows.push(['Completed', list.filter(p=>p.done).length]);
+    rows.push(['Open', list.filter(p=>!p.done).length]);
+  } else if(v==='weekly'){
+    let total=0, done=0;
+    for(let i=0;i<7;i++){
+      const d = new Date(now); d.setDate(d.getDate()-i);
+      const k = toDateKey(d);
+      const list = poaDays[k]||[];
+      total += list.length; done += list.filter(p=>p.done).length;
+    }
+    rows.push(['Total tasks (7d)', total]);
+    rows.push(['Completed', done]);
+    rows.push(['Completion rate', total? Math.round(done/total*100)+'%' : '—']);
+  } else {
+    let total=0, done=0;
+    const monthPrefix = toDateKey(now).slice(0,7);
+    Object.entries(poaDays).forEach(([k,list])=>{
+      if(k.startsWith(monthPrefix)){ total+=list.length; done+=list.filter(p=>p.done).length; }
+    });
+    rows.push(['Total tasks (this month)', total]);
+    rows.push(['Completed', done]);
+    rows.push(['Completion rate', total? Math.round(done/total*100)+'%' : '—']);
+  }
+  content.innerHTML = rows.map(([l,v])=>`<div class="summary-row"><span class="lbl">${l}</span><span class="val">${v}</span></div>`).join('');
+}
+
+function shareMonthlyReport(){
+  const mk = currentMonthKey();
+  const monthLabel = new Date(mk+'-01').toLocaleDateString('en-IN',{month:'long', year:'numeric'});
+
+  let totalTasks=0, doneTasks=0;
+  Object.entries(poaDays).forEach(([k,list])=>{
+    if(k.startsWith(mk)){ totalTasks += list.length; doneTasks += list.filter(p=>p.done).length; }
+  });
+  const completionPct = totalTasks ? Math.round(doneTasks/totalTasks*100) : 0;
+
+  const monthAttendance = attendance.filter(a=>a.date.startsWith(mk));
+  const daysPresent = monthAttendance.length;
+  const weeklyOff = profile.weeklyOff!=null ? Number(profile.weeklyOff) : null;
+  const now = new Date();
+  const [y,m] = mk.split('-').map(Number);
+  const daysInMonth = new Date(y, m, 0).getDate();
+  const todayNum = (mk === todayKey().slice(0,7)) ? now.getDate() : daysInMonth;
+  let weeklyOffDays = 0;
+  for(let d=1; d<=todayNum; d++){
+    const dt = new Date(y, m-1, d);
+    if(weeklyOff!=null && dt.getDay()===weeklyOff) weeklyOffDays++;
+  }
+
+  let text = `Monthly Report — ${monthLabel}\n\n`;
+  text += `POA / Task Completion:\n`;
+  text += `${doneTasks}/${totalTasks} tasks completed (${completionPct}%)\n\n`;
+  text += `Attendance:\n`;
+  text += `${daysPresent} day(s) present out of ${todayNum} day(s) so far\n`;
+  text += `${weeklyOffDays} weekly off day(s)\n`;
+  text += `Current streak: ${computeStreak()} day(s)\n`;
+
+  if(isTargetRole() && getCurrentMonthTarget()>0){
+    const inc = computeIncentive();
+    text += `\nIncentive:\n${inc.tier.rating} · ${inc.achievementPct.toFixed(0)}% achieved · ${fmtMoney(inc.reward)}`;
+  }
+  if(profile.team === 'Operations'){
+    const monthVisits = visits.filter(v=>v.date.startsWith(mk));
+    text += `\n\nSite Visits: ${monthVisits.length} logged this month`;
+  }
+  shareGeneric('Monthly Report', text);
+}
+function shareGeneric(title, text){
+  if(navigator.share){
+    navigator.share({title, text}).catch(()=>{});
+  } else {
+    navigator.clipboard.writeText(text).then(()=> toast('Copied to clipboard')).catch(()=> toast('Could not copy'));
+  }
+}
+function shareTargetAndPipeline(){
+  const t = computeTarget();
+  const closed = clients.filter(c=> (Number(c.deal)||0)>0 && (Number(c.pending)||0)<=0);
+  const pipelineTotal = potentials.reduce((s,p)=> s + (Number(p.amount)||0), 0);
+  const dateStr = new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+
+  let text = `Target & Pipeline Report — ${dateStr}\n\n`;
+  text += `ACHIEVED TARGET: ${fmtMoney(t.counted)} (incl. GST)\n`;
+  text += `Closed Deals:\n`;
+  if(closed.length){
+    closed.forEach(c=>{ text += `• ${c.name} — ${fmtMoney(c.deal)}\n`; });
+  } else {
+    text += 'No fully closed deals yet.\n';
+  }
+
+  text += `\nPIPELINE AMOUNT: ${fmtMoney(pipelineTotal)}\n`;
+  text += `Potential Clients:\n`;
+  if(potentials.length){
+    potentials.forEach(p=>{ text += `• ${p.name}${p.city?' ('+p.city+')':''} — ${fmtMoney(p.amount)}\n`; });
+  } else {
+    text += 'No potential clients yet.\n';
+  }
+  shareGeneric('Target & Pipeline Report', text);
+}
+function sharePOA(){
+  const list = poaDays[todayKey()] || [];
+  const dateStr = new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+  let text = `POA — ${dateStr}\n\n`;
+  if(list.length===0){ text += 'No tasks logged.'; }
+  else {
+    list.forEach(p=>{
+      text += (p.done?'✓ ':'○ ') + p.text + '\n';
+      if(p.note) text += '   ↳ ' + p.note + '\n';
+    });
+    const done = list.filter(p=>p.done).length;
+    text += `\n${done}/${list.length} completed`;
+  }
+  if(navigator.share){
+    navigator.share({title:'POA Summary', text}).catch(()=>{});
+  } else {
+    navigator.clipboard.writeText(text).then(()=> toast('POA copied to clipboard')).catch(()=> toast('Could not copy — try Share'));
+  }
+}
+
+/* ---------- CLIENTS ---------- */
+let clientView = 'my';
+function clientTab(v){
+  clientView = v;
+  document.getElementById('clientTabMy').classList.toggle('active', v==='my');
+  document.getElementById('clientTabPotential').classList.toggle('active', v==='potential');
+  document.getElementById('clientTabIncentive').classList.toggle('active', v==='incentive');
+  document.getElementById('clientTabHistory').classList.toggle('active', v==='history');
+  document.getElementById('myClientsView').style.display = v==='my' ? 'block':'none';
+  document.getElementById('potentialView').style.display = v==='potential' ? 'block':'none';
+  document.getElementById('incentiveView').style.display = v==='incentive' ? 'block':'none';
+  document.getElementById('clientHistoryView').style.display = v==='history' ? 'block':'none';
+  if(v==='incentive') renderIncentiveTab();
+  if(v==='history') renderClientHistory();
+}
+function renderClientHistory(){
+  const el = document.getElementById('clientHistoryView');
+  if(!collectionLog.length && !clients.length){
+    el.innerHTML = `<div class="empty">No client activity yet</div>`;
+    return;
+  }
+  // group collection events by month
+  const months = {}; // 'YYYY-MM' -> {label, total, events:[]}
+  collectionLog.forEach(ev=>{
+    const mk = ev.date.slice(0,7);
+    if(!months[mk]) months[mk] = {events:[], total:0};
+    months[mk].events.push(ev);
+    months[mk].total += Number(ev.amount)||0;
+  });
+  // also note new clients added per month (even with 0 collected so far)
+  const addedByMonth = {};
+  clients.forEach(c=>{
+    if(!c.createdAt) return;
+    const mk = c.createdAt.slice(0,7);
+    if(!addedByMonth[mk]) addedByMonth[mk] = [];
+    addedByMonth[mk].push(c.name);
+  });
+  const allMonthKeys = new Set([...Object.keys(months), ...Object.keys(addedByMonth)]);
+  const sortedMonths = [...allMonthKeys].sort().reverse();
+
+  if(!sortedMonths.length){
+    el.innerHTML = `<div class="empty">No dated client activity yet — new clients and collections will appear here by month</div>`;
+    return;
+  }
+
+  el.innerHTML = sortedMonths.map(mk=>{
+    const monthLabel = new Date(mk+'-01').toLocaleDateString('en-IN',{month:'long', year:'numeric'});
+    const monthData = months[mk] || {events:[], total:0};
+    const added = addedByMonth[mk] || [];
+    return `
+      <div class="section-title" style="margin-top:20px;">${monthLabel}</div>
+      <div class="profile-card" style="padding:14px 16px;">
+        <div class="summary-row"><span class="lbl">Collected this month</span><span class="val" style="color:var(--sage);">${fmtMoney(monthData.total)}</span></div>
+        ${added.length ? `<div class="summary-row"><span class="lbl">New clients added</span><span class="val">${added.length}</span></div>` : ''}
+        ${monthData.events.length ? monthData.events.sort((a,b)=>b.date.localeCompare(a.date)).map(ev=>`
+          <div class="ledger-row">
+            <div><span class="lc-name">${escapeHtml(ev.clientName)}</span> <span class="lc-city">${fmtDate(ev.date)}</span></div>
+            <div class="lc-nums"><span class="c">+${fmtMoney(ev.amount)}</span></div>
+          </div>`).join('') : ''}
+        ${added.length ? `<div class="hr-sub" style="margin-top:8px;">Added: ${added.map(n=>escapeHtml(n)).join(', ')}</div>` : ''}
+      </div>`;
+  }).join('');
+}
+function computeClientIncentiveContributions(){
+  const t = computeTarget();
+  const inc = computeIncentive();
+  const contrib = {};
+  if(t.countedBase<=0 || inc.reward<=0) return contrib;
+  clients.forEach(c=>{
+    const shared = Number(c.shared)||100;
+    const dealBase = stripGst(Number(c.deal)||0) * (shared/100);
+    contrib[c.id] = (dealBase / t.countedBase) * inc.reward;
+  });
+  return contrib;
+}
+function renderIncentiveTab(){
+  const el = document.getElementById('incentiveView');
+  if(!isTargetRole()){
+    el.innerHTML = `<div class="empty">Target &amp; Incentive tracking isn't applicable for the ${escapeHtml(profile.team||'')} role</div>`;
+    return;
+  }
+  const monthLabel = new Date(currentMonthKey()+'-01').toLocaleDateString('en-IN',{month:'long', year:'numeric'});
+  const entry = getCurrentMonthTargetEntry();
+  const currentTargetVal = entry.amount;
+  let html = `
+    <div class="profile-card" style="padding:16px;">
+      <div class="field" style="margin-bottom:10px;"><label>Monthly Target — ${monthLabel} (₹, exclusive of GST)</label>
+        <input type="number" id="mtInput" value="${currentTargetVal||''}" placeholder="e.g. 100000">
+      </div>
+      <div class="field" style="margin-bottom:10px;"><label>Target Start Date</label><input type="date" id="mtStart" value="${attr(entry.start)}"></div>
+      <div class="field" style="margin-bottom:10px;"><label>Target End Date</label><input type="date" id="mtEnd" value="${attr(entry.end)}"></div>
+      <button class="bigbtn primary" onclick="saveMonthlyTarget()" style="padding:11px;">Save Target</button>
+    </div>`;
+
+  if(currentTargetVal <= 0){
+    html += `<div class="empty">Set this month's target above to see your incentive tracker</div>`;
+    el.innerHTML = html;
+    return;
+  }
+
+  const inc = computeIncentive();
+  const contrib = computeClientIncentiveContributions();
+  const pot = computePotentialIncentive();
+  html += `
+    <div class="incentive-card">
+      <div class="incentive-top">
+        <div>
+          <div class="incentive-label">My Incentive</div>
+          <div class="incentive-reward">${fmtMoney(inc.reward)}</div>
+        </div>
+        <div class="incentive-badge ${inc.tier.cls}">${inc.tier.rating}</div>
+      </div>
+      <div class="incentive-sub">Achievement ${inc.achievementPct.toFixed(1)}% · Score ${inc.tier.score.toFixed(1)} (all figures excl. GST)</div>
+    </div>
+
+    <div class="no-target-card" style="display:block; border-color:var(--terracotta); text-align:left; padding:14px 16px;">
+      <div class="ntc-text" style="color:var(--terracotta); font-size:12.5px;">⚠ If a client's pending amount is not received in full, you will not receive the incentive for that client.</div>
+    </div>
+
+    <div class="section-title">Incentive by Deal Type</div>
+    <div class="profile-card" style="padding:14px 16px;">
+      <div class="summary-row"><span class="lbl">New Sales (rate card)</span><span class="val">${fmtMoney(inc.newSalesReward)}</span></div>
+      <div class="summary-row"><span class="lbl">Renewal Amount (4% if target achieved)</span><span class="val">${fmtMoney(inc.renewalReward)}</span></div>
+      <div class="summary-row"><span class="lbl">Marketing Amount</span><span class="val">${fmtMoney(0)} (not eligible)</span></div>
+    </div>
+
+    <div class="incentive-card" style="border-color:var(--amber);">
+      <div class="incentive-top">
+        <div>
+          <div class="incentive-label">Potential Incentive (if pipeline closes)</div>
+          <div class="incentive-reward" style="color:var(--amber);">${fmtMoney(pot.reward)}</div>
+        </div>
+        <div class="incentive-badge ${pot.tier.cls}">${pot.tier.rating}</div>
+      </div>
+      <div class="incentive-sub">${pot.delta>0 ? `Close your pipeline to earn ${fmtMoney(pot.delta)} more and move up the rate card` : 'Add potential clients to see how much more you could earn'}</div>
+    </div>
+
+    <div class="summary-row"><span class="lbl">Achieved (excl. GST)</span><span class="val">${fmtMoney(inc.countedBase)}</span></div>
+    <div class="summary-row"><span class="lbl">Target (excl. GST)</span><span class="val">${fmtMoney(inc.targetBase)}</span></div>
+    <div class="summary-row"><span class="lbl">Rewarded on-target amount</span><span class="val">${fmtMoney(inc.onTargetBase)}</span></div>
+    <div class="summary-row"><span class="lbl">Above target (excl. GST)</span><span class="val">${fmtMoney(inc.aboveBase)}</span></div>
+    <div class="summary-row"><span class="lbl">Reward on target amount</span><span class="val">${(inc.tier.rTarget*100).toFixed(0)}%</span></div>
+    <div class="summary-row"><span class="lbl">Reward on amount above target</span><span class="val">${(inc.tier.rAbove*100).toFixed(0)}%</span></div>
+
+    <div class="section-title">Rating Table</div>
+    <div class="incentive-table-wrap">
+    <table class="incentive-table">
+      <tr><th>From</th><th>Score</th><th>Rating</th><th>On Target</th><th>Above Target</th></tr>
+      ${INCENTIVE_TIERS.map(tr=>`
+        <tr class="${tr.score===inc.tier.score?'current-tier':''}">
+          <td>${tr.min.toFixed(0)}%</td>
+          <td>${tr.score.toFixed(1)}</td>
+          <td>${tr.rating}</td>
+          <td>${(tr.rTarget*100).toFixed(0)}%</td>
+          <td>${(tr.rAbove*100).toFixed(0)}%</td>
+        </tr>`).join('')}
+    </table>
+    </div>
+
+    <div class="section-title-row">
+      <div class="section-title" style="margin:0;">Incentive History</div>
+      <button class="mini-share" onclick="logIncentiveSnapshot()">+ Log Current</button>
+    </div>
+    <div id="incHistoryList">
+      ${incentiveHistory.length ? [...incentiveHistory].sort((a,b)=>b.date.localeCompare(a.date)).map(h=>`
+        <div class="history-row">
+          <div class="hr-main">
+            <div class="hr-title">${fmtDate(h.date)} · ${h.rating}</div>
+            <div class="hr-sub">${h.achievementPct.toFixed(0)}% achieved · ${fmtMoney(h.reward)}</div>
+          </div>
+          <div class="history-check ${h.received?'received':''}" onclick="toggleIncentiveReceived('${h.id}')">
+            ${h.received?'✓ Received':'Not Received'}
+          </div>
+          <div class="poa-del" onclick="deleteIncentiveHistory('${h.id}')" title="Delete">✕</div>
+        </div>`).join('') : `<div class="empty">No history yet — tap "Log Current" to save a snapshot</div>`}
+    </div>
+
+    <div class="section-title">Clients Ledger</div>
+    <div class="profile-card" style="padding:14px 16px;">
+      ${clients.length ? clients.map(c=>`
+        <div class="ledger-row">
+          <div><span class="lc-name">${escapeHtml(c.name)}</span> <span class="lc-city">${escapeHtml(c.city||'')}</span></div>
+          <div class="lc-nums"><span class="c">${fmtMoney(c.collected)} recv</span><br><span class="p">${fmtMoney(c.pending)} due</span></div>
+        </div>
+        <div class="hr-sub" style="margin:-4px 0 8px;">Incentive contribution: ${fmtMoney(contrib[c.id]||0)}</div>
+        `).join('') : `<div class="empty">No clients yet</div>`}
+    </div>`;
+  el.innerHTML = html;
+}
+function saveMonthlyTarget(){
+  const val = Number(document.getElementById('mtInput').value)||0;
+  const start = document.getElementById('mtStart').value;
+  const end = document.getElementById('mtEnd').value;
+  monthlyTargets[currentMonthKey()] = {amount: val, start, end};
+  DB.set('monthlyTargets', monthlyTargets);
+  renderIncentiveTab();
+  renderHome();
+  toast('Target saved for ' + new Date(currentMonthKey()+'-01').toLocaleDateString('en-IN',{month:'long'}));
+}
+function logIncentiveSnapshot(){
+  const inc = computeIncentive();
+  incentiveHistory.push({
+    id: Date.now().toString(36),
+    date: todayKey(),
+    rating: inc.tier.rating,
+    achievementPct: inc.achievementPct,
+    reward: inc.reward,
+    received: false
+  });
+  DB.set('incentiveHistory', incentiveHistory);
+  renderIncentiveTab();
+  toast('Incentive snapshot logged');
+}
+function toggleIncentiveReceived(id){
+  const h = incentiveHistory.find(x=>x.id===id);
+  if(h){ h.received = !h.received; DB.set('incentiveHistory', incentiveHistory); renderIncentiveTab(); }
+}
+function deleteIncentiveHistory(id){
+  const h = incentiveHistory.find(x=>x.id===id);
+  confirmAction(`Delete this ${h?fmtDate(h.date)+' ':''}incentive record? This can't be undone.`, ()=>{
+    incentiveHistory = incentiveHistory.filter(x=>x.id!==id);
+    DB.set('incentiveHistory', incentiveHistory);
+    renderIncentiveTab();
+    toast('Incentive record deleted');
+  });
+}
+function renderClients(){
+  const list = document.getElementById('clientList');
+  list.innerHTML = clients.length ? clients.map(c=>{
+    const deal = Number(c.deal)||0, collected = Number(c.collected)||0;
+    const pct = deal>0 ? Math.min(100,(collected/deal)*100) : 0;
+    return `<div class="client-card">
+      <div class="client-top">
+        <div><div class="client-name">${escapeHtml(c.name)}</div><div class="client-city">${escapeHtml(c.city||'')} · ${escapeHtml(c.dealType||'New Sales')}</div></div>
+        <div class="client-shared">${c.shared||100}% counted</div>
+      </div>
+      <div class="client-bar"><div class="client-bar-fill" style="width:${pct}%"></div></div>
+      <div class="client-nums">
+        <span>Deal ${fmtMoney(deal)}</span>
+        <span class="collected">Collected ${fmtMoney(collected)}</span>
+        <span class="pending">Pending ${fmtMoney(c.pending)}</span>
+      </div>
+      ${collected>0 ? `<div class="gst-breakdown">Collected = ${fmtMoney(stripGst(collected))} + ${fmtMoney(gstPortion(collected))} GST</div>` : ''}
+      <div class="client-actions">
+        <button onclick="openModal('client','${c.id}')">Edit</button>
+        <button onclick="deleteClient('${c.id}')">Delete</button>
+      </div>
+    </div>`;
+  }).join('') : `<div class="empty">No clients yet — tap Add Client</div>`;
+
+  const pl = document.getElementById('potentialList');
+  pl.innerHTML = potentials.length ? potentials.map(p=>`
+    <div class="potential-card">
+      <div><div class="name">${escapeHtml(p.name)}</div><div class="meta">${escapeHtml(p.city||'')} · ${escapeHtml(p.dealType||'New Sales')} · Pitched ${fmtMoney(p.amount)}</div></div>
+      <div style="display:flex; gap:6px;">
+        <button class="convert-btn" style="background:var(--surface-2); color:var(--text-dim); border-color:var(--line);" onclick="openModal('potential','${p.id}')">Edit</button>
+        <button class="convert-btn" onclick="convertPotential('${p.id}')">Convert →</button>
+      </div>
+    </div>`).join('') : `<div class="empty">No potential clients yet</div>`;
+}
+function deleteClient(id){
+  const c = clients.find(x=>x.id===id);
+  confirmAction(`Delete ${c ? c.name : 'this client'}? This can't be undone.`, ()=>{
+    clients = clients.filter(x=>x.id!==id);
+    collectionLog = collectionLog.filter(ev=>ev.clientId!==id);
+    DB.set('clients', clients); DB.set('collectionLog', collectionLog);
+    renderClients(); renderHome();
+    toast('Client deleted');
+  });
+}
+function convertPotential(id){
+  const p = potentials.find(x=>x.id===id);
+  if(!p) return;
+  clients.push({id:Date.now().toString(36), name:p.name, city:p.city, dealType:p.dealType||'New Sales', deal:p.amount, collected:0, pending:p.amount, shared:100, createdAt:todayKey()});
+  potentials = potentials.filter(x=>x.id!==id);
+  DB.set('clients', clients); DB.set('potentials', potentials);
+  renderClients(); renderHome();
+  clientTab('my');
+}
+
+/* ---------- MODALS ---------- */
+function openModal(type, id){
+  const bg = document.getElementById('modalBg');
+  const body = document.getElementById('modalBody');
+  const dealTypeOptions = (selected)=> `
+    <option value="New Sales" ${selected==='New Sales'?'selected':''}>New Sales</option>
+    <option value="Renewal Amount" ${selected==='Renewal Amount'?'selected':''}>Renewal Amount</option>
+    <option value="Marketing Amount" ${selected==='Marketing Amount'?'selected':''}>Marketing Amount</option>`;
+  if(type==='client'){
+    const c = id ? clients.find(x=>x.id===id) : {name:'',city:'',deal:'',collected:'',pending:'',shared:100,dealType:'New Sales'};
+    body.innerHTML = `
+      <h3>${id?'Edit':'Add'} Client</h3>
+      <div class="field"><label>Client Name</label><input id="mName" value="${attr(c.name)}"></div>
+      <div class="field"><label>City</label><input id="mCity" value="${attr(c.city)}"></div>
+      <div class="field"><label>Type of Deal</label><select id="mDealType">${dealTypeOptions(c.dealType||'New Sales')}</select></div>
+      <div class="field"><label>Deal Value (₹, incl. GST)</label><input id="mDeal" type="number" value="${attr(c.deal)}" oninput="updateGstPreview()"><div class="gst-breakdown" id="dealGstBreak"></div></div>
+      <div class="field"><label>Amount Collected (₹, incl. GST)</label><input id="mCollected" type="number" value="${attr(c.collected)}" oninput="updateGstPreview()"><div class="gst-breakdown" id="collectedGstBreak"></div></div>
+      <div class="field"><label>Amount Pending (₹) — auto-calculated</label>
+        <div id="mPendingDisplay" style="width:100%; background:var(--surface-2); border:1px solid var(--line); color:var(--text-dim); padding:11px 13px; border-radius:9px; font-size:14px; font-family:'IBM Plex Mono',monospace;">₹0</div>
+      </div>
+      <div class="field"><label>Shared % (of deal value counted toward your target)</label><input id="mShared" type="number" value="${attr(c.shared||100)}" placeholder="100"></div>
+      <div class="modal-actions">
+        <button class="cancel" onclick="closeModal()">Cancel</button>
+        <button class="confirm" onclick="saveClient('${id||''}')">Save</button>
+      </div>`;
+    updateGstPreview();
+  } else if(type==='potential'){
+    const p = id ? potentials.find(x=>x.id===id) : {name:'',city:'',amount:'',dealType:'New Sales'};
+    body.innerHTML = `
+      <h3>${id?'Edit':'Add'} Potential Client</h3>
+      <div class="field"><label>Name</label><input id="mPName" value="${attr(p.name)}"></div>
+      <div class="field"><label>City</label><input id="mPCity" value="${attr(p.city)}"></div>
+      <div class="field"><label>Type of Deal</label><select id="mPDealType">${dealTypeOptions(p.dealType||'New Sales')}</select></div>
+      <div class="field"><label>Amount Pitched (₹)</label><input id="mPAmount" type="number" value="${attr(p.amount)}"></div>
+      <div class="modal-actions">
+        <button class="cancel" onclick="closeModal()">Cancel</button>
+        <button class="confirm" onclick="savePotential('${id||''}')">Save</button>
+      </div>`;
+  }
+  bg.classList.add('open');
+}
+function closeModal(){ document.getElementById('modalBg').classList.remove('open'); }
+function updateGstPreview(){
+  const dealEl = document.getElementById('mDeal');
+  const collEl = document.getElementById('mCollected');
+  if(dealEl){
+    const v = Number(dealEl.value)||0;
+    document.getElementById('dealGstBreak').textContent = v>0 ? `= ${fmtMoney(stripGst(v))} + ${fmtMoney(gstPortion(v))} GST` : '';
+  }
+  if(collEl){
+    const v = Number(collEl.value)||0;
+    document.getElementById('collectedGstBreak').textContent = v>0 ? `= ${fmtMoney(stripGst(v))} + ${fmtMoney(gstPortion(v))} GST` : '';
+  }
+  const pendingEl = document.getElementById('mPendingDisplay');
+  if(pendingEl){
+    const deal = Number(dealEl?.value)||0;
+    const collected = Number(collEl?.value)||0;
+    const pending = Math.max(deal - collected, 0);
+    pendingEl.textContent = fmtMoney(pending);
+  }
+}
+function saveClient(id){
+  const name = document.getElementById('mName').value.trim();
+  if(!name){ toast('Client name is required'); return; }
+  const deal = Number(document.getElementById('mDeal').value)||0;
+  const collected = Number(document.getElementById('mCollected').value)||0;
+  const data = {
+    name,
+    city: document.getElementById('mCity').value.trim(),
+    dealType: document.getElementById('mDealType').value,
+    deal,
+    collected,
+    pending: Math.max(deal - collected, 0),
+    shared: Number(document.getElementById('mShared').value)||100,
+  };
+  if(id){
+    const c = clients.find(x=>x.id===id);
+    const prevCollected = Number(c.collected)||0;
+    const delta = collected - prevCollected;
+    if(delta > 0){
+      collectionLog.push({id:Date.now().toString(36), clientId:id, clientName:name, amount:delta, date:todayKey()});
+      DB.set('collectionLog', collectionLog);
+    }
+    Object.assign(c, data);
+  } else {
+    data.id = Date.now().toString(36);
+    data.createdAt = todayKey();
+    clients.push(data);
+    if(collected > 0){
+      collectionLog.push({id:Date.now().toString(36)+'a', clientId:data.id, clientName:name, amount:collected, date:todayKey()});
+      DB.set('collectionLog', collectionLog);
+    }
+  }
+  DB.set('clients', clients);
+  closeModal(); renderClients(); renderHome();
+  toast(id ? 'Client updated' : 'Client added');
+}
+function savePotential(id){
+  const name = document.getElementById('mPName').value.trim();
+  if(!name){ toast('Name is required'); return; }
+  const data = {
+    name,
+    city: document.getElementById('mPCity').value.trim(),
+    dealType: document.getElementById('mPDealType').value,
+    amount: Number(document.getElementById('mPAmount').value)||0
+  };
+  if(id){
+    const p = potentials.find(x=>x.id===id);
+    Object.assign(p, data);
+  } else {
+    data.id = Date.now().toString(36);
+    potentials.push(data);
+  }
+  DB.set('potentials', potentials);
+  closeModal(); renderClients(); renderHome();
+  toast(id ? 'Potential client updated' : 'Potential client added');
+}
+
+/* ---------- PROFILE ---------- */
+function renderProfile(){
+  document.getElementById('pName').value = profile.name;
+  document.getElementById('pEmpId').value = profile.empId;
+  document.getElementById('pDesig').value = profile.desig;
+  document.getElementById('pTeam').value = profile.team;
+  document.getElementById('pWeeklyOff').value = profile.weeklyOff!=null ? profile.weeklyOff : 0;
+  document.getElementById('pEodTime').value = profile.eodTime || '19:00';
+  document.getElementById('gClientId').value = profile.googleClientId || '434549614473-voh4vipv1hmq34074jomub0stgnah1ku.apps.googleusercontent.com';
+  renderNotifStatus();
+  renderGoogleAuthStatus();
+  profileDirty = false;
+}
+let saveTimeout;
+let profileDirty = false;
+function markProfileDirty(){ profileDirty = true; }
+function saveProfile(){
+  profile = {
+    name: document.getElementById('pName').value,
+    empId: document.getElementById('pEmpId').value,
+    desig: document.getElementById('pDesig').value,
+    team: document.getElementById('pTeam').value,
+    weeklyOff: Number(document.getElementById('pWeeklyOff').value),
+    eodTime: document.getElementById('pEodTime').value || '19:00',
+    googleClientId: document.getElementById('gClientId').value.trim(),
+  };
+  DB.set('profile', profile);
+  scheduleEODNotification();
+  profileDirty = false;
+  renderHome();
+  const note = document.getElementById('saveNote');
+  note.classList.add('show');
+  clearTimeout(saveTimeout);
+  saveTimeout = setTimeout(()=>note.classList.remove('show'), 1600);
+  toast('Profile saved');
+}
+
+/* ---------- TOAST / CONFIRM ---------- */
+let toastTimer;
+function toast(msg){
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+function confirmAction(message, onYes){
+  const bg = document.getElementById('modalBg');
+  const body = document.getElementById('modalBody');
+  body.innerHTML = `
+    <h3>Confirm</h3>
+    <div style="font-size:13.5px;color:var(--text-dim);margin-bottom:18px;">${escapeHtml(message)}</div>
+    <div class="modal-actions">
+      <button class="cancel" onclick="closeModal()">Cancel</button>
+      <button class="confirm" id="confirmYesBtn" style="background:var(--terracotta);color:#fff;">Delete</button>
+    </div>`;
+  document.getElementById('confirmYesBtn').onclick = ()=>{ closeModal(); onYes(); };
+  bg.classList.add('open');
+}
+
+/* ---------- BACKUP ---------- */
+function exportData(){
+  const payload = {profile, clients, potentials, poaDays, freqPOA, attendance, incentiveHistory, collectionLog, monthlyTargets, visits, exportedAt:new Date().toISOString()};
+  const blob = new Blob([JSON.stringify(payload,null,2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `grw-backup-${todayKey()}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  toast('Backup file downloaded');
+}
+function importData(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    try{
+      const data = JSON.parse(reader.result);
+      profile = data.profile || profile;
+      clients = data.clients || clients;
+      potentials = data.potentials || potentials;
+      poaDays = data.poaDays || poaDays;
+      freqPOA = data.freqPOA || freqPOA;
+      attendance = data.attendance || attendance;
+      incentiveHistory = data.incentiveHistory || incentiveHistory;
+      collectionLog = data.collectionLog || collectionLog;
+      monthlyTargets = data.monthlyTargets || monthlyTargets;
+      visits = data.visits || visits;
+      DB.set('profile',profile); DB.set('clients',clients); DB.set('potentials',potentials);
+      DB.set('poaDays',poaDays); DB.set('freqPOA',freqPOA); DB.set('attendance',attendance);
+      DB.set('incentiveHistory',incentiveHistory); DB.set('collectionLog',collectionLog);
+      DB.set('monthlyTargets',monthlyTargets); DB.set('visits',visits);
+      toast('Backup restored');
+      renderHome(); renderProfile();
+    }catch(err){ toast('Could not read that file'); }
+  };
+  reader.readAsText(file);
+}
+
+/* ---------- UTIL ---------- */
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function escapeAttr(s){ return String(s).replace(/'/g, "\\'"); }
+function attr(s){ return String(s??'').replace(/"/g,'&quot;'); }
+
+/* ---------- INIT ---------- */
+renderHome();
+scheduleEODNotification();
+
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  });
+}
+
+// Splash screen: show briefly, then fade — minimum so it doesn't just flash
+const SPLASH_MIN_MS = 700;
+const splashStart = Date.now();
+function hideSplash(){
+  const elapsed = Date.now() - splashStart;
+  const wait = Math.max(SPLASH_MIN_MS - elapsed, 0);
+  setTimeout(()=>{
+    const el = document.getElementById('splashScreen');
+    if(el) el.classList.add('hide');
+  }, wait);
+}
+if(document.readyState === 'complete'){ hideSplash(); }
+else { window.addEventListener('load', hideSplash); }
+</script>
+</body>
+</html>
