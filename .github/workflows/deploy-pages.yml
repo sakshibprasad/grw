@@ -18,23 +18,25 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # If you need a build step (npm, hugo, jekyll, etc.), add it here.
-      # Example:
+      # Optional build steps (uncomment if you need to build)
       # - name: Setup Node.js
       #   uses: actions/setup-node@v4
       #   with:
-      #     node-version: '20'
-      # - name: Install
+      #     node-version: '24'         # runner default is Node 24; change only if needed
+      # - name: Install dependencies
       #   run: npm ci
-      # - name: Build
+      # - name: Build site
       #   run: npm run build
 
       - name: Upload Pages Artifact
-        # If your static site is in a subfolder (e.g., 'dist' or 'public'), set path to that folder.
+        # change path if your static site is in e.g. 'dist' or 'public'
         uses: actions/upload-pages-artifact@v3
         with:
           path: './'
