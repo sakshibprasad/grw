@@ -150,6 +150,19 @@
   .incentive-badge.exceptional{background:#2a1a3a; color:#b58bd5;}
   .incentive-reward{font-size:28px; font-family:'Space Grotesk',sans-serif; font-weight:600; color:var(--sage);}
   .incentive-sub{font-size:11px; color:var(--text-faint); margin-top:6px;}
+
+  .potential-incentive-card{
+    position:relative; overflow:hidden;
+    background:linear-gradient(135deg, var(--amber-dim), var(--surface));
+    border:1px solid var(--amber); border-radius:14px; padding:18px 20px; margin-bottom:16px;
+  }
+  .pic-glow{
+    position:absolute; top:-40%; right:-20%; width:200px; height:200px; border-radius:50%;
+    background:radial-gradient(circle, rgba(232,169,59,0.25), transparent 70%); pointer-events:none;
+  }
+  .pic-label{font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--amber); font-weight:700; position:relative; z-index:1;}
+  .pic-reward{font-size:30px; font-family:'Space Grotesk',sans-serif; font-weight:700; color:var(--text); margin-top:4px; position:relative; z-index:1;}
+  .pic-sub{font-size:12px; color:var(--text-dim); margin-top:6px; position:relative; z-index:1; line-height:1.4;}
   .incentive-rating{font-size:16px; font-weight:600; font-family:'Space Grotesk',sans-serif;}
   .incentive-table-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch;}
   .incentive-table{width:100%; min-width:480px; border-collapse:collapse; font-size:11px; margin-top:4px;}
@@ -244,6 +257,13 @@
   .cal-legend{display:flex; gap:14px; margin-top:14px; flex-wrap:wrap; justify-content:center;}
   .cal-legend-item{display:flex; align-items:center; gap:5px; font-size:10px; color:var(--text-faint);}
   .cal-legend-dot{width:8px; height:8px; border-radius:3px;}
+
+  .visit-card{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:13px 14px; margin-bottom:10px;}
+  .visit-top{display:flex; justify-content:space-between; align-items:flex-start; gap:8px;}
+  .visit-name{font-size:13.5px; font-weight:600;}
+  .visit-meta{font-size:11px; color:var(--text-faint); margin-top:2px;}
+  .visit-mom{font-size:12px; color:var(--text-dim); margin-top:9px; line-height:1.5; white-space:pre-wrap;}
+  .visit-location{display:inline-block; margin-top:9px; font-size:11px; color:var(--sage); text-decoration:none;}
 
   /* ---- POA ---- */
   .poa-input-row{display:flex; gap:8px; margin-bottom:12px;}
@@ -384,7 +404,7 @@
 <div id="splashScreen">
   <div class="splash-bar"></div>
   <div class="splash-mark">Grw</div>
-  <div class="splash-sub">Field Tracker</div>
+  <div class="splash-sub">My Growth Tracker</div>
 </div>
 
 
@@ -402,6 +422,8 @@
     </div>
     <div class="streak-pill" id="homeStreakPill">0🔥</div>
   </div>
+
+  <div id="eodTopAnchor"></div>
 
   <div id="targetRoleBlock">
     <div class="gauge-card" id="targetSection">
@@ -427,7 +449,13 @@
         <div class="incentive-badge" id="incBadge">—</div>
       </div>
       <div class="incentive-sub" id="incSub">Achievement 0%</div>
-      <div class="incentive-sub" id="potIncSub" style="color:var(--amber); margin-top:8px;"></div>
+    </div>
+
+    <div class="potential-incentive-card" id="potIncCard" style="display:none;">
+      <div class="pic-glow"></div>
+      <div class="pic-label">🚀 Potential Incentive</div>
+      <div class="pic-reward" id="potIncReward">₹0</div>
+      <div class="pic-sub" id="potIncSub"></div>
     </div>
   </div>
 
@@ -448,15 +476,16 @@
 
   <div class="stat-row" id="statRow1">
     <div class="stat-box" id="statClientsBox"><div class="n" id="statClients">0</div><div class="l">Clients</div></div>
-    <div class="stat-box highlight" id="statPendingBox"><div class="n" id="statPending">₹0</div><div class="l">Pending</div></div>
+    <div class="stat-box highlight" id="statPendingBox" onclick="goToClientsSub('pending')" style="cursor:pointer;"><div class="n" id="statPending">₹0</div><div class="l">Pending</div></div>
     <div class="stat-box"><div class="n" id="statPOA">0/0</div><div class="l">POA Today</div></div>
   </div>
   <div class="stat-row" id="statRow2">
-    <div class="stat-box"><div class="n" id="statPotential">0</div><div class="l">Potential Leads</div></div>
-    <div class="stat-box"><div class="n" id="statPotentialAmt">₹0</div><div class="l">Potential Amount</div></div>
+    <div class="stat-box" onclick="goToClientsSub('potential')" style="cursor:pointer;"><div class="n" id="statPotential">0</div><div class="l">Potential Leads</div></div>
+    <div class="stat-box" onclick="goToClientsSub('potential')" style="cursor:pointer;"><div class="n" id="statPotentialAmt">₹0</div><div class="l">Potential Amount</div></div>
     <div class="stat-box"><div class="n" id="statWeek">0%</div><div class="l">POA — 7 Day %</div></div>
   </div>
 
+  <div id="eodOriginalAnchor"></div>
   <div class="eod-banner" id="eodBanner">
     <div><div class="t">Log your EOD</div><div class="s" id="eodSub">Tick off today's POA before you close out</div></div>
     <button onclick="go('poa')">Open</button>
@@ -478,6 +507,14 @@
       <span class="incentive-sub" id="weekWorkSummary"></span>
     </div>
     <div class="poa-mini" id="weekWorkList"></div>
+  </div>
+
+  <div id="visitLogHomeBlock" style="display:none;">
+    <div class="section-title-row">
+      <div class="section-title" style="margin:0;">Site Visits — Today</div>
+      <button class="mini-share" onclick="openLogVisitModal()">+ Log Visit</button>
+    </div>
+    <div id="visitLogListHome"></div>
   </div>
 </section>
 
@@ -556,6 +593,7 @@
   <div class="tab-switch">
     <button class="active" onclick="clientTab('my')" id="clientTabMy">Clients</button>
     <button onclick="clientTab('potential')" id="clientTabPotential">Potential</button>
+    <button onclick="clientTab('pending')" id="clientTabPending">Pending</button>
     <button onclick="clientTab('incentive')" id="clientTabIncentive">Incentive</button>
     <button onclick="clientTab('history')" id="clientTabHistory">History</button>
   </div>
@@ -567,9 +605,11 @@
 
   <div id="potentialView" style="display:none;">
     <div class="fab-row"><button class="mini-share" onclick="shareTargetAndPipeline()" style="margin-right:8px;">↗ Share Report</button><button class="addbtn" onclick="openModal('potential')">+ Add Potential</button></div>
+    <div id="pipelineSummaryCard"></div>
     <div id="potentialList"></div>
   </div>
 
+  <div id="pendingView" style="display:none;"></div>
   <div id="incentiveView" style="display:none;"></div>
   <div id="clientHistoryView" style="display:none;"></div>
 </section>
@@ -678,6 +718,7 @@ function getCurrentMonthTargetEntry(){
 }
 function getCurrentMonthTarget(){ return getCurrentMonthTargetEntry().amount; }
 let eodReviewed = DB.get('eodReviewed', {}); // { 'YYYY-MM-DD': true }
+let eodShared = DB.get('eodShared', {}); // { 'YYYY-MM-DD': true }
 let eodHistory = DB.get('eodHistory', {}); // { 'YYYY-MM-DD': summaryText }
 let clients = DB.get('clients', []);
 let potentials = DB.get('potentials', []);
@@ -695,7 +736,7 @@ function toDateKey(d){
   return `${y}-${m}-${day}`;
 }
 function todayKey(){ return toDateKey(new Date()); }
-function fmtMoney(n){ n = Number(n)||0; return '₹' + n.toLocaleString('en-IN'); }
+function fmtMoney(n){ n = Math.round(Number(n)||0); return '₹' + n.toLocaleString('en-IN'); }
 function fmtDate(d){ return new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short'}); }
 
 /* ---------- NAV ---------- */
@@ -838,7 +879,8 @@ function computePotentialIncentive(){
 function renderIncentiveCard(){
   const hasTarget = isTargetRole() && getCurrentMonthTarget() > 0;
   const card = document.getElementById('incentiveCard');
-  if(!hasTarget){ card.style.display='none'; return; }
+  const potCard = document.getElementById('potIncCard');
+  if(!hasTarget){ card.style.display='none'; potCard.style.display='none'; return; }
   card.style.display = 'block';
   const inc = computeIncentive();
   document.getElementById('incSub').textContent = `${inc.tier.rating} · Achievement ${inc.achievementPct.toFixed(0)}% (excl. GST)`;
@@ -847,14 +889,16 @@ function renderIncentiveCard(){
   badge.className = 'incentive-badge ' + inc.tier.cls;
   document.getElementById('incReward').textContent = fmtMoney(inc.reward);
 
-  const potSub = document.getElementById('potIncSub');
   if(potentials.length){
+    potCard.style.display = 'block';
     const pot = computePotentialIncentive();
+    document.getElementById('potIncReward').textContent = fmtMoney(pot.reward);
+    const potSub = document.getElementById('potIncSub');
     potSub.textContent = pot.delta > 0
-      ? `Close your pipeline and your incentive could grow to ${fmtMoney(pot.reward)} (+${fmtMoney(pot.delta)})`
-      : `Pipeline closed would keep you at ${pot.tier.rating}`;
+      ? `Close your pipeline and move up to ${pot.tier.rating} — that's +${fmtMoney(pot.delta)} more in your pocket`
+      : `Every pipeline deal you close pushes this number higher`;
   } else {
-    potSub.textContent = '';
+    potCard.style.display = 'none';
   }
 }
 
@@ -940,6 +984,7 @@ function renderHome(){
   mini.innerHTML = today.length ? today.map(p=>`<div class="poa-mini-row ${p.done?'done':''}" onclick="togglePOA('${p.id}')"><span class="mark">${p.done?'✓':'○'}</span><span class="txt">${escapeHtml(p.text)}</span></div>`).join('') : `<div class="empty">No tasks logged today yet — add one above</div>`;
 
   if(!targetRole) renderWeekWork();
+  renderVisitLog();
 }
 
 // Carry-forward: any task not marked done from earlier in the week (not today)
@@ -974,6 +1019,10 @@ function toggleAnyPOA(dateKey, id){
   toast(item.done ? '✓ Marked done' : 'Marked pending');
 }
 
+function goToClientsSub(subTab){
+  go('clients');
+  clientTab(subTab);
+}
 function quickMarkAttendance(){
   if(attendance.find(a=>a.date===todayKey())){ toast('Already checked in today'); return; }
   markAttendance();
@@ -1035,6 +1084,22 @@ function renderEodBanner(today, doneCount){
     btn.style.background = 'var(--amber)'; btn.style.color='#1a1204';
     btn.onclick = ()=> go('poa');
   }
+  repositionEodBanner();
+}
+function repositionEodBanner(){
+  const banner = document.getElementById('eodBanner');
+  const topAnchor = document.getElementById('eodTopAnchor');
+  const originalAnchor = document.getElementById('eodOriginalAnchor');
+  if(!banner || !topAnchor || !originalAnchor) return;
+  const key = todayKey();
+  const reviewed = eodReviewed[key];
+  const shared = eodShared[key];
+  const needsAttention = isEodDue() && !(reviewed && shared);
+  if(needsAttention){
+    topAnchor.parentNode.insertBefore(banner, topAnchor.nextSibling);
+  } else {
+    originalAnchor.parentNode.insertBefore(banner, originalAnchor.nextSibling);
+  }
 }
 
 /* ---------- EOD REVIEW ---------- */
@@ -1082,13 +1147,15 @@ function buildEodSummaryText(dateKey){
   const dateStr = new Date(dateKey).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
   let text = `EOD Summary — ${dateStr}\n\n`;
   text += `POA: ${done.length}/${list.length} completed\n`;
-  if(done.length){ text += `\nCompleted:\n` + done.map(p=>'✓ '+p.text).join('\n') + '\n'; }
-  if(pending.length){ text += `\nPending / carried forward:\n` + pending.map(p=>'○ '+p.text).join('\n') + '\n'; }
+  if(done.length){
+    text += `\nCompleted:\n` + done.map(p=> '✓ '+p.text + (p.note ? '\n   ↳ '+p.note : '')).join('\n') + '\n';
+  }
+  if(pending.length){
+    text += `\nPending / carried forward:\n` + pending.map(p=> '○ '+p.text + (p.note ? '\n   ↳ '+p.note : '')).join('\n') + '\n';
+  }
   if(isTargetRole() && getCurrentMonthTarget() > 0){
     text += `\nTarget: ${fmtMoney(t.counted)} / ${fmtMoney(t.targetGross)} (${t.pct.toFixed(0)}%)`;
   }
-  const attToday = attendance.find(a=>a.date===dateKey);
-  text += `\nAttendance: ${attToday ? 'Marked at '+attToday.time : 'Not marked'}`;
   return text;
 }
 function showEodSummary(dateKey, isNew){
@@ -1108,8 +1175,11 @@ function showEodSummary(dateKey, isNew){
 }
 function shareEodSummary(dateKey){
   const text = eodHistory[dateKey] || buildEodSummaryText(dateKey);
+  eodShared[dateKey] = true;
+  DB.set('eodShared', eodShared);
   if(navigator.share){ navigator.share({title:'EOD Summary', text}).catch(()=>{}); }
   else { navigator.clipboard.writeText(text).then(()=>toast('Summary copied to clipboard')).catch(()=>toast('Could not copy')); }
+  renderHome();
 }
 
 /* ---------- NOTIFICATION SCHEDULING ---------- */
@@ -1156,24 +1226,48 @@ document.addEventListener('visibilitychange', ()=>{
 
 /* ---------- ATTENDANCE ---------- */
 /* ---------- VISIT LOG (Operations role) ---------- */
+let recentVisitCities = DB.get('recentVisitCities', []);
 function renderVisitLog(){
+  const isOps = profile.team === 'Operations';
   const block = document.getElementById('visitLogBlock');
-  if(profile.team !== 'Operations'){ block.style.display = 'none'; return; }
-  block.style.display = 'block';
+  if(block) block.style.display = isOps ? 'block' : 'none';
+  const homeBlock = document.getElementById('visitLogHomeBlock');
+  if(homeBlock) homeBlock.style.display = isOps ? 'block' : 'none';
+  if(!isOps) return;
+
   const today = visits.filter(v=>v.date===todayKey()).sort((a,b)=>b.time.localeCompare(a.time));
+  const rowsHtml = today.length ? today.map(v=>{
+    const mapsLink = v.gps ? `https://www.google.com/maps?q=${v.gps.lat},${v.gps.lng}` : '';
+    return `
+    <div class="visit-card">
+      <div class="visit-top">
+        <div><div class="visit-name">${escapeHtml(v.clientName||'(no name)')}</div><div class="visit-meta">${escapeHtml(v.city||'')}${v.metWith?' · Met '+escapeHtml(v.metWith):''} · ${v.time}</div></div>
+        <div class="visit-actions"><button class="mini-share" onclick="shareVisit('${v.id}')">↗ Share</button></div>
+      </div>
+      ${v.mom ? `<div class="visit-mom">${escapeHtml(v.mom)}</div>` : ''}
+      ${mapsLink ? `<a href="${mapsLink}" target="_blank" class="visit-location">📍 View Location</a>` : ''}
+    </div>`;
+  }).join('') : `<div class="empty">No visits logged today yet</div>`;
+
   const list = document.getElementById('visitLogList');
-  list.innerHTML = today.length ? today.map(v=>`
-    <div class="poa-mini-row" style="cursor:default;">
-      <span class="mark">📍</span>
-      <span class="txt">${escapeHtml(v.note)} <span style="color:var(--text-faint); font-size:10.5px;">— ${v.time}${v.gps?' · GPS':''}</span></span>
-    </div>`).join('') : `<div class="empty">No visits logged today yet</div>`;
+  if(list) list.innerHTML = rowsHtml;
+  const listHome = document.getElementById('visitLogListHome');
+  if(listHome) listHome.innerHTML = rowsHtml;
 }
 function openLogVisitModal(){
   const bg = document.getElementById('modalBg');
   const body = document.getElementById('modalBody');
+  const cityChips = recentVisitCities.slice(0,8).map(c=>`<div class="chip" onclick="document.getElementById('visitCityInput').value='${escapeAttr(c)}'">${escapeHtml(c)}</div>`).join('');
   body.innerHTML = `
     <h3>Log Visit</h3>
-    <div class="field"><label>Site / Location Note</label><input id="visitNoteInput" placeholder="e.g. Site A — inspection"></div>
+    <div class="field"><label>Client Name</label><input id="visitClientInput" placeholder="e.g. Acme Retail"></div>
+    <div class="field"><label>Met With</label><input id="visitMetInput" placeholder="Person's name"></div>
+    <div class="field">
+      <label>City</label>
+      <input id="visitCityInput" placeholder="e.g. Bengaluru">
+      ${cityChips ? `<div class="chips" style="margin-top:8px;">${cityChips}</div>` : ''}
+    </div>
+    <div class="field"><label>MOM (Minutes of Meeting)</label><textarea class="note-textarea" id="visitMomInput" placeholder="What was discussed..."></textarea></div>
     <div class="modal-actions">
       <button class="cancel" onclick="closeModal()">Cancel</button>
       <button class="confirm" onclick="saveVisit()">Log Visit</button>
@@ -1181,20 +1275,28 @@ function openLogVisitModal(){
   bg.classList.add('open');
 }
 function saveVisit(){
-  const note = document.getElementById('visitNoteInput').value.trim();
-  if(!note){ toast('Add a note for this visit'); return; }
+  const clientName = document.getElementById('visitClientInput').value.trim();
+  const metWith = document.getElementById('visitMetInput').value.trim();
+  const city = document.getElementById('visitCityInput').value.trim();
+  const mom = document.getElementById('visitMomInput').value.trim();
+  if(!clientName){ toast('Add the client name'); return; }
   const finish = (gps)=>{
     const now = new Date();
     visits.push({
       id: Date.now().toString(36),
       date: todayKey(),
       time: now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}),
-      note,
+      clientName, metWith, city, mom,
       gps: gps || null
     });
     DB.set('visits', visits);
+    if(city){
+      recentVisitCities = [city, ...recentVisitCities.filter(c=>c.toLowerCase()!==city.toLowerCase())].slice(0,8);
+      DB.set('recentVisitCities', recentVisitCities);
+    }
     closeModal();
     renderVisitLog();
+    renderHome();
     toast('Visit logged');
   };
   if(navigator.geolocation){
@@ -1207,6 +1309,15 @@ function saveVisit(){
       );
     } catch(e){ clearTimeout(safety); finish(null); }
   } else { finish(null); }
+}
+function shareVisit(id){
+  const v = visits.find(x=>x.id===id);
+  if(!v) return;
+  let text = `I visited "${v.clientName}"${v.metWith ? ' and Met with "'+v.metWith+'"' : ''} and here's the MOM:\n${v.mom || '(no notes)'}`;
+  if(v.gps){
+    text += `\n\nLocation: https://www.google.com/maps?q=${v.gps.lat},${v.gps.lng}`;
+  }
+  shareGeneric('Visit Report', text);
 }
 
 function renderAttendance(){
@@ -1542,8 +1653,9 @@ function shareMonthlyReport(){
   text += `Current streak: ${computeStreak()} day(s)\n`;
 
   if(isTargetRole() && getCurrentMonthTarget()>0){
-    const inc = computeIncentive();
-    text += `\nIncentive:\n${inc.tier.rating} · ${inc.achievementPct.toFixed(0)}% achieved · ${fmtMoney(inc.reward)}`;
+    const t = computeTarget();
+    text += `\nMy Target (${monthLabel}): ${fmtMoney(t.targetGross)} (incl. GST)\n`;
+    text += `Achieved Target: ${fmtMoney(t.counted)} (${t.pct.toFixed(0)}%)`;
   }
   if(profile.team === 'Operations'){
     const monthVisits = visits.filter(v=>v.date.startsWith(mk));
@@ -1560,17 +1672,24 @@ function shareGeneric(title, text){
 }
 function shareTargetAndPipeline(){
   const t = computeTarget();
-  const closed = clients.filter(c=> (Number(c.deal)||0)>0 && (Number(c.pending)||0)<=0);
+  const contributing = clients.filter(c=> (Number(c.deal)||0)>0 && (Number(c.collected)||0)>0);
   const pipelineTotal = potentials.reduce((s,p)=> s + (Number(p.amount)||0), 0);
   const dateStr = new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+  const monthLabel = new Date(currentMonthKey()+'-01').toLocaleDateString('en-IN',{month:'long', year:'numeric'});
 
   let text = `Target & Pipeline Report — ${dateStr}\n\n`;
+  if(isTargetRole() && getCurrentMonthTarget()>0){
+    text += `MY TARGET (${monthLabel}): ${fmtMoney(t.targetGross)} (incl. GST)\n`;
+  }
   text += `ACHIEVED TARGET: ${fmtMoney(t.counted)} (incl. GST)\n`;
-  text += `Closed Deals:\n`;
-  if(closed.length){
-    closed.forEach(c=>{ text += `• ${c.name} — ${fmtMoney(c.deal)}\n`; });
+  text += `Clients Counted Toward Target:\n`;
+  if(contributing.length){
+    contributing.forEach(c=>{
+      const paidStatus = (Number(c.pending)||0) <= 0 ? 'Fully Paid' : 'Partial Payment';
+      text += `• ${c.name} — ${fmtMoney(c.collected)} collected (${paidStatus})\n`;
+    });
   } else {
-    text += 'No fully closed deals yet.\n';
+    text += 'No payments received yet.\n';
   }
 
   text += `\nPIPELINE AMOUNT: ${fmtMoney(pipelineTotal)}\n`;
@@ -1608,14 +1727,43 @@ function clientTab(v){
   clientView = v;
   document.getElementById('clientTabMy').classList.toggle('active', v==='my');
   document.getElementById('clientTabPotential').classList.toggle('active', v==='potential');
+  document.getElementById('clientTabPending').classList.toggle('active', v==='pending');
   document.getElementById('clientTabIncentive').classList.toggle('active', v==='incentive');
   document.getElementById('clientTabHistory').classList.toggle('active', v==='history');
   document.getElementById('myClientsView').style.display = v==='my' ? 'block':'none';
   document.getElementById('potentialView').style.display = v==='potential' ? 'block':'none';
+  document.getElementById('pendingView').style.display = v==='pending' ? 'block':'none';
   document.getElementById('incentiveView').style.display = v==='incentive' ? 'block':'none';
   document.getElementById('clientHistoryView').style.display = v==='history' ? 'block':'none';
   if(v==='incentive') renderIncentiveTab();
   if(v==='history') renderClientHistory();
+  if(v==='pending') renderPendingView();
+}
+function renderPendingView(){
+  const el = document.getElementById('pendingView');
+  const pendingClients = clients.filter(c=> (Number(c.pending)||0) > 0);
+  const total = pendingClients.reduce((s,c)=> s + (Number(c.pending)||0), 0);
+  if(!pendingClients.length){
+    el.innerHTML = `<div class="empty">No pending payments — everything is fully collected</div>`;
+    return;
+  }
+  el.innerHTML = `
+    <div class="incentive-card" style="margin-bottom:16px; border-color:var(--terracotta);">
+      <div class="incentive-label" style="color:var(--terracotta);">Total Pending</div>
+      <div class="incentive-reward" style="color:var(--terracotta);">${fmtMoney(total)}</div>
+      <div class="incentive-sub">${pendingClients.length} client${pendingClients.length===1?'':'s'} with outstanding payment</div>
+    </div>
+    ${pendingClients.sort((a,b)=>(Number(b.pending)||0)-(Number(a.pending)||0)).map(c=>`
+      <div class="client-card">
+        <div class="client-top">
+          <div><div class="client-name">${escapeHtml(c.name)}</div><div class="client-city">${escapeHtml(c.city||'')}</div></div>
+        </div>
+        <div class="client-nums">
+          <span>Deal ${fmtMoney(c.deal)}</span>
+          <span class="collected">Collected ${fmtMoney(c.collected)}</span>
+          <span class="pending">Pending ${fmtMoney(c.pending)}</span>
+        </div>
+      </div>`).join('')}`;
 }
 function renderClientHistory(){
   const el = document.getElementById('clientHistoryView');
@@ -1720,7 +1868,7 @@ function renderIncentiveTab(){
         </div>
         <div class="incentive-badge ${inc.tier.cls}">${inc.tier.rating}</div>
       </div>
-      <div class="incentive-sub">Achievement ${inc.achievementPct.toFixed(1)}% · Score ${inc.tier.score.toFixed(1)} (all figures excl. GST)</div>
+      <div class="incentive-sub">Achievement ${inc.achievementPct.toFixed(0)}% · Score ${inc.tier.score.toFixed(0)} (all figures excl. GST)</div>
     </div>
 
     <div class="no-target-card" style="display:block; border-color:var(--terracotta); text-align:left; padding:14px 16px;">
@@ -1750,7 +1898,6 @@ function renderIncentiveTab(){
     <div class="summary-row"><span class="lbl">Above target (excl. GST)</span><span class="val">${fmtMoney(inc.aboveBase)}</span></div>
     <div class="summary-row"><span class="lbl">Rate on your full achieved amount</span><span class="val">${(inc.tier.rTarget*100).toFixed(0)}%</span></div>
     <div class="summary-row"><span class="lbl">Bonus rate on amount above target</span><span class="val">${(inc.tier.rAbove*100).toFixed(0)}%</span></div>
-    <div class="hr-sub" style="margin:-4px 0 12px;">Uncapped — this scales with everything you sell, no maximum.</div>
 
     <div class="section-title">Rating Table</div>
     <div class="incentive-table-wrap">
@@ -1759,7 +1906,7 @@ function renderIncentiveTab(){
       ${INCENTIVE_TIERS.map(tr=>`
         <tr class="${tr.score===inc.tier.score?'current-tier':''}">
           <td>${tr.min.toFixed(0)}%</td>
-          <td>${tr.score.toFixed(1)}</td>
+          <td>${tr.score.toFixed(0)}</td>
           <td>${tr.rating}</td>
           <td>${(tr.rTarget*100).toFixed(0)}%</td>
           <td>${(tr.rAbove*100).toFixed(0)}%</td>
@@ -1858,6 +2005,7 @@ function renderClients(){
     </div>`;
   }).join('') : `<div class="empty">No clients yet — tap Add Client</div>`;
 
+  renderPipelineSummary();
   const pl = document.getElementById('potentialList');
   pl.innerHTML = potentials.length ? potentials.map(p=>`
     <div class="potential-card">
@@ -1867,6 +2015,29 @@ function renderClients(){
         <button class="convert-btn" onclick="convertPotential('${p.id}')">Convert →</button>
       </div>
     </div>`).join('') : `<div class="empty">No potential clients yet</div>`;
+}
+function renderPipelineSummary(){
+  const el = document.getElementById('pipelineSummaryCard');
+  if(!el) return;
+  const total = potentials.reduce((s,p)=> s + (Number(p.amount)||0), 0);
+  if(!potentials.length){ el.innerHTML = ''; return; }
+  const entry = getCurrentMonthTargetEntry();
+  let deadlineText = '';
+  if(entry.end){
+    const days = Math.ceil((new Date(entry.end) - new Date())/86400000);
+    const endLabel = fmtDate(entry.end);
+    deadlineText = days > 0
+      ? `Close it before ${endLabel} — ${days} day${days===1?'':'s'} left on this month's target.`
+      : `Target period ends ${endLabel} — close what you can now.`;
+  } else {
+    deadlineText = `Close these deals to boost this month's achievement.`;
+  }
+  el.innerHTML = `
+    <div class="incentive-card" style="margin-bottom:16px;">
+      <div class="incentive-label">Pipeline Amount</div>
+      <div class="incentive-reward" style="color:var(--amber);">${fmtMoney(total)}</div>
+      <div class="incentive-sub">${potentials.length} potential client${potentials.length===1?'':'s'} · ${deadlineText}</div>
+    </div>`;
 }
 function deleteClient(id){
   const c = clients.find(x=>x.id===id);
@@ -1881,11 +2052,40 @@ function deleteClient(id){
 function convertPotential(id){
   const p = potentials.find(x=>x.id===id);
   if(!p) return;
-  clients.push({id:Date.now().toString(36), name:p.name, city:p.city, dealType:p.dealType||'New Sales', deal:p.amount, collected:0, pending:p.amount, shared:100, createdAt:todayKey()});
+  const bg = document.getElementById('modalBg');
+  const body = document.getElementById('modalBody');
+  body.innerHTML = `
+    <h3>Convert to Closed Deal</h3>
+    <div style="font-size:13px; color:var(--text-dim); margin-bottom:14px;">${escapeHtml(p.name)} — Deal Value ${fmtMoney(p.amount)}</div>
+    <div class="field"><label>Amount Collected (₹, incl. GST)</label><input id="convCollected" type="number" placeholder="0"></div>
+    <div class="field"><label>Shared % (of deal value counted toward your target)</label><input id="convShared" type="number" value="100" placeholder="100"></div>
+    <div class="modal-actions">
+      <button class="cancel" onclick="closeModal()">Cancel</button>
+      <button class="confirm" onclick="finishConvertPotential('${id}')">Convert</button>
+    </div>`;
+  bg.classList.add('open');
+}
+function finishConvertPotential(id){
+  const p = potentials.find(x=>x.id===id);
+  if(!p) return;
+  const collected = Number(document.getElementById('convCollected').value)||0;
+  const shared = Number(document.getElementById('convShared').value)||100;
+  const deal = Number(p.amount)||0;
+  const newClient = {
+    id:Date.now().toString(36), name:p.name, city:p.city, dealType:p.dealType||'New Sales',
+    deal, collected, pending: Math.max(deal-collected,0), shared, createdAt:todayKey()
+  };
+  clients.push(newClient);
+  if(collected > 0){
+    collectionLog.push({id:Date.now().toString(36)+'a', clientId:newClient.id, clientName:newClient.name, amount:collected, date:todayKey()});
+    DB.set('collectionLog', collectionLog);
+  }
   potentials = potentials.filter(x=>x.id!==id);
   DB.set('clients', clients); DB.set('potentials', potentials);
+  closeModal();
   renderClients(); renderHome();
   clientTab('my');
+  toast('Converted to closed deal');
 }
 
 /* ---------- MODALS ---------- */
